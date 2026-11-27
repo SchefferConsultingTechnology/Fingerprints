@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdftotext -layout \"App de Cadastro de Digital para Linux \u2014 Orienta\u00e7\u00e3o Inicial.pdf\" -)",
+      "Bash(specify --help)",
+      "Bash(specify version *)"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Build
+_build/
+builddir/
+build/
+.flatpak-builder/
+repo/
+*.flatpak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Translations (compiled)
+*.mo
+
+# Editors / local
+.vscode/
+.idea/
+*.swp
+.claude/settings.local.json

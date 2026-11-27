@@ -47,6 +47,7 @@ Classificação independente de idioma. `final` = encerra a operação; `advance
 
 | ResultKind | Origem (fprintd) | final | advances |
 |---|---|---|---|
+| `READY` | emitido pelo núcleo quando a autorização foi concedida e o leitor passou a esperar o dedo (antes de qualquer resposta do leitor) | não | não |
 | `STAGE_PASSED` | `enroll-stage-passed` | não | sim |
 | `ENROLL_COMPLETED` | `enroll-completed` | sim | sim |
 | `RETRY_SCAN` | `enroll-retry-scan`, `verify-retry-scan` | não | não |

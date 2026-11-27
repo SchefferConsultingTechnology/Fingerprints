@@ -13,7 +13,8 @@ class Backend(Protocol):
     # reserva
     def claim(self, dev, cb: Callable[[None | BackendError], None]) -> None
     def release(self, dev, cb: Callable[[None | BackendError], None]) -> None
-    def get_info(self, dev) -> ReaderInfo           # válido após claim (enroll_stages)
+    def get_info(self, dev, cb: Callable[[ReaderInfo | BackendError], None]) -> None
+        # assíncrono (o backend real lê propriedades via D-Bus); enroll_stages só após claim
     # ações
     def enroll_start(self, dev, finger_id: str, cb) -> None
     def enroll_stop(self, dev, cb) -> None
@@ -40,13 +41,16 @@ Configurável por código ou por cenário nomeado:
 
 ```python
 FakeBackend(
-    name="Fake Reader", scan_type="press", enroll_stages=9,
+    name="Fake Reader",
+    scan_type="press",
+    enroll_stages=9,
     enrolled={"right-index-finger"},
-    service_missing=False, no_reader=False,
-    errors={"claim": "AUTH_NOT_GRANTED"},          # erro por método
-    enroll_script=["enroll-stage-passed", ...],    # respostas em ordem
+    service_missing=False,
+    no_reader=False,
+    errors={"claim": "AUTH_NOT_GRANTED"},  # erro por método
+    enroll_script=["enroll-stage-passed", ...],  # respostas em ordem
     verify_script=["verify-retry-scan", "verify-match"],
-    step_delay=0.0,                                 # atraso entre respostas (s)
+    step_delay=0.0,  # atraso entre respostas (s)
 )
 ```
 

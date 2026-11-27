@@ -1,0 +1,142 @@
+Validação manual da Fase 1 — 2026-11-27 14:08
+Leitor: Bus 003 Device 005: ID 06cb:00f0 Synaptics, Inc. 
+
+=== Passo 1 — Apagar tudo
+Esperado: Todas as digitais foram apagadas.
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR delete-all
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Polegar esquerdo
+  - Médio esquerdo
+  - Indicador direito
+O sistema pode pedir sua senha.
+Todas as digitais foram apagadas.
+(código de saída: 0)
+Resultado: s | código 0 | obs: 
+
+=== Passo 2 — Status sem digitais
+Esperado: Leitor: Synaptics Sensors (encostar, 9 toques) / Nenhum dedo cadastrado.
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR status
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Nenhum dedo cadastrado.
+(código de saída: 0)
+Resultado: s | código 0 | obs: 
+
+=== Passo 3 — Testar sem digitais
+Esperado: Não há digitais para testar. Cadastre um dedo primeiro.
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR verify
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Nenhum dedo cadastrado.
+Encoste no leitor o dedo que você quer testar.
+Não há digitais para testar. Cadastre um dedo primeiro.
+(código de saída: 1)
+Resultado: n | código 1 | obs: Não parou para encostar o dedo, ou o time está errado
+
+=== Passo 4 — Cadastrar o indicador direito
+Esperado: [1/9] … [9/9] Pronto! Sua digital foi cadastrada.
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR enroll right-index-finger
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Nenhum dedo cadastrado.
+O sistema pode pedir sua senha.
+[1/9] Ótimo! Levante o dedo e encoste de novo.
+[2/9] Ótimo! Levante o dedo e encoste de novo.
+[3/9] Ótimo! Levante o dedo e encoste de novo.
+[4/9] Ótimo! Levante o dedo e encoste de novo.
+[4/9] Não deu para ler. Encoste o dedo de novo.
+[4/9] Não deu para ler. Encoste o dedo de novo.
+[5/9] Ótimo! Levante o dedo e encoste de novo.
+[6/9] Ótimo! Levante o dedo e encoste de novo.
+[7/9] Ótimo! Levante o dedo e encoste de novo.
+[8/9] Ótimo! Levante o dedo e encoste de novo.
+[9/9] Pronto! Sua digital foi cadastrada.
+(código de saída: 0)
+Resultado: n | código 0 | obs: Jà entrou em [1/9] sem ter tocado em nada.
+
+=== Passo 5 — Reconhecer o dedo certo
+Esperado: Digital reconhecida!
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR verify right-index-finger
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+Encoste no leitor o dedo que você quer testar.
+Digital reconhecida!
+(código de saída: 0)
+Resultado: s | código 0 | obs: 
+
+=== Passo 6 — Não reconhecer outro dedo
+Esperado: Digital não reconhecida. Tente de novo com o mesmo dedo.
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR verify right-index-finger
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+Encoste no leitor o dedo que você quer testar.
+Digital não reconhecida. Tente de novo com o mesmo dedo.
+(código de saída: 1)
+Resultado: s | código 1 | obs: 
+
+=== Passo 7 — Dedo que já tem digital
+Esperado: Esse dedo já tem uma digital. Para substituir, a atual será apagada primeiro.
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR enroll right-index-finger
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+O sistema pode pedir sua senha.
+Esse dedo já tem uma digital. Para substituir, a atual será apagada primeiro.
+(código de saída: 1)
+Resultado: s | código 1 | obs: 
+
+=== Passo 8 — Cancelar a janela de senha
+Esperado: A ação não foi autorizada. Tente de novo e digite sua senha…
+$ bash -c pkcheck --revoke-temp; exec "$@" _ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR enroll left-index-finger
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+O sistema pode pedir sua senha.
+A ação não foi autorizada. Tente de novo e digite sua senha quando o sistema pedir. Se nenhuma senha for pedida, peça permissão a um administrador.
+(código de saída: 1)
+Resultado: s | código 1 | obs: 
+
+=== Passo 9 — Desistir no meio (Ctrl+C)
+Esperado: [3/9] Cancelado. Você pode começar de novo quando quiser. (código de saída 130)
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR enroll left-index-finger
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+O sistema pode pedir sua senha.
+[1/9] Ótimo! Levante o dedo e encoste de novo.
+[2/9] Ótimo! Levante o dedo e encoste de novo.
+[3/9] Ótimo! Levante o dedo e encoste de novo.
+[3/9] Cancelado. Você pode começar de novo quando quiser.
+(código de saída: 130)
+Resultado: s | código 130 | obs: 
+
+=== Passo 10 — Digital errada no lugar do dedo escolhido
+Esperado: Essa digital já está cadastrada, talvez como outro dedo…
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR enroll left-index-finger
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+O sistema pode pedir sua senha.
+Essa digital já está cadastrada, talvez como outro dedo. Use o dedo que você escolheu ou apague antes a digital existente.
+(código de saída: 1)
+Resultado: s | código 1 | obs: 
+
+=== Passo 11 — Tempo esgotado
+Esperado: Nenhum dedo foi detectado por um tempo, então o leitor foi liberado…
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR verify
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+Encoste no leitor o dedo que você quer testar.
+Nenhum dedo foi detectado por um tempo, então o leitor foi liberado. Tente de novo quando quiser.
+(código de saída: 1)
+Resultado: s | código 1 | obs: 
+
+=== Passo 12 — Status final
+Esperado: Dedos cadastrados: Indicador direito (o esquerdo NÃO deve aparecer)
+$ /home/scheffer/www/projects/fingerprints/tools/fingerprints-diag --lang pt_BR status
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+(código de saída: 0)
+Resultado: s | código 0 | obs: 

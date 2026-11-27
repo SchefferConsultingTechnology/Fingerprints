@@ -1,0 +1,214 @@
+# Brazilian Portuguese translation for Fingerprints.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# This file is distributed under the same license as the fingerprints package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: fingerprints\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-11-27 00:00-0300\n"
+"Last-Translator: Fingerprints contributors\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/core/fingers.py
+msgid "Left thumb"
+msgstr "Polegar esquerdo"
+
+msgid "Left index finger"
+msgstr "Indicador esquerdo"
+
+msgid "Left middle finger"
+msgstr "Médio esquerdo"
+
+msgid "Left ring finger"
+msgstr "Anelar esquerdo"
+
+msgid "Left little finger"
+msgstr "Mínimo esquerdo"
+
+msgid "Right thumb"
+msgstr "Polegar direito"
+
+msgid "Right index finger"
+msgstr "Indicador direito"
+
+msgid "Right middle finger"
+msgstr "Médio direito"
+
+msgid "Right ring finger"
+msgstr "Anelar direito"
+
+msgid "Right little finger"
+msgstr "Mínimo direito"
+
+#: src/core/messages.py
+msgid "Something went wrong. Let's try again."
+msgstr "Algo deu errado. Vamos tentar de novo."
+
+msgid "Great! Lift your finger and touch the reader again."
+msgstr "Ótimo! Levante o dedo e encoste de novo."
+
+msgid "Great! Swipe your finger again."
+msgstr "Ótimo! Deslize o dedo de novo."
+
+msgid "Done! Your fingerprint has been enrolled."
+msgstr "Pronto! Sua digital foi cadastrada."
+
+msgid "Couldn't read your finger. Touch the reader again."
+msgstr "Não deu para ler. Encoste o dedo de novo."
+
+msgid "Couldn't read your finger. Swipe it again."
+msgstr "Não deu para ler. Deslize o dedo de novo."
+
+msgid "Swipe your whole finger, a little more slowly."
+msgstr "Deslize o dedo por inteiro, um pouco mais devagar."
+
+msgid "Too fast. Keep your finger on the reader a little longer."
+msgstr "Rápido demais. Deixe o dedo no leitor por um pouco mais de tempo."
+
+msgid "Too fast. Swipe your finger a little more slowly."
+msgstr "Rápido demais. Deslize o dedo um pouco mais devagar."
+
+msgid "Center your finger on the reader."
+msgstr "Centralize o dedo no leitor."
+
+msgid "Lift your finger and try again."
+msgstr "Levante o dedo e tente de novo."
+
+msgid "The reader is out of space. Delete a fingerprint first."
+msgstr "O leitor está sem espaço. Apague uma digital antes."
+
+msgid ""
+"This fingerprint is already enrolled, maybe as another finger. Use the "
+"finger you chose, or delete the existing fingerprint first."
+msgstr ""
+"Essa digital já está cadastrada, talvez como outro dedo. Use o dedo que você "
+"escolheu ou apague antes a digital existente."
+
+msgid "Enrollment failed. Let's start over."
+msgstr "O cadastro falhou. Vamos recomeçar."
+
+msgid "Fingerprint recognized!"
+msgstr "Digital reconhecida!"
+
+msgid "Fingerprint not recognized. Try again with the same finger."
+msgstr "Digital não reconhecida. Tente de novo com o mesmo dedo."
+
+msgid "The reader was disconnected. Reconnect it and try again."
+msgstr "O leitor foi desconectado. Conecte-o de novo e tente outra vez."
+
+msgid ""
+"The action was not authorized. Try again and enter your password when the "
+"system asks. If no password is requested, ask an administrator for "
+"permission."
+msgstr ""
+"A ação não foi autorizada. Tente de novo e digite sua senha quando o sistema "
+"pedir. Se nenhuma senha for pedida, peça permissão a um administrador."
+
+msgid "The reader is being used by another program. Close it and try again."
+msgstr "O leitor está sendo usado por outro programa. Feche-o e tente de novo."
+
+msgid ""
+"No fingerprint reader was found. Check that it is connected and that it is "
+"supported."
+msgstr ""
+"Nenhum leitor de digital foi encontrado. Confira se ele está conectado e se é "
+"compatível."
+
+msgid ""
+"The fingerprint service is not installed. Install the fprintd package (on "
+"Debian or Ubuntu: sudo apt install fprintd libpam-fprintd)."
+msgstr ""
+"O serviço de digitais não está instalado. Instale o pacote fprintd (no Debian "
+"ou Ubuntu: sudo apt install fprintd libpam-fprintd)."
+
+msgid "Another fingerprint operation is in progress. Wait for it to finish."
+msgstr "Outra operação com o leitor está em andamento. Aguarde ela terminar."
+
+msgid ""
+"This finger already has a fingerprint. Replacing it deletes the current one "
+"first."
+msgstr ""
+"Esse dedo já tem uma digital. Para substituir, a atual será apagada primeiro."
+
+msgid "There are no fingerprints to test. Enroll a finger first."
+msgstr "Não há digitais para testar. Cadastre um dedo primeiro."
+
+msgid ""
+"This finger has no fingerprint yet. Enroll it first or choose another "
+"finger."
+msgstr ""
+"Esse dedo ainda não tem digital. Cadastre-o primeiro ou escolha outro dedo."
+
+msgid "This finger has no fingerprint, so there is nothing to delete."
+msgstr "Esse dedo não tem digital cadastrada, então não há o que apagar."
+
+msgid "The fingerprint could not be deleted. Try again."
+msgstr "Não foi possível apagar a digital. Tente de novo."
+
+msgid "All fingerprints were deleted."
+msgstr "Todas as digitais foram apagadas."
+
+msgid "Fingerprint deleted."
+msgstr "Digital apagada."
+
+msgid ""
+"No finger was detected for a while, so the reader was released. Try again "
+"when you are ready."
+msgstr ""
+"Nenhum dedo foi detectado por um tempo, então o leitor foi liberado. Tente de "
+"novo quando quiser."
+
+msgid "Cancelled. You can start again at any time."
+msgstr "Cancelado. Você pode começar de novo quando quiser."
+
+#: tools/fingerprints-diag
+msgid "touch"
+msgstr "encostar"
+
+msgid "swipe"
+msgstr "deslizar"
+
+msgid "unknown type"
+msgstr "tipo desconhecido"
+
+#, python-brace-format
+msgid "Reader: {name} ({type}, {n} touches)"
+msgstr "Leitor: {name} ({type}, {n} toques)"
+
+#, python-brace-format
+msgid "Reader: {name} ({type})"
+msgstr "Leitor: {name} ({type})"
+
+msgid "Enrolled fingers:"
+msgstr "Dedos cadastrados:"
+
+msgid "No enrolled fingers."
+msgstr "Nenhum dedo cadastrado."
+
+#, python-brace-format
+msgid "Unknown finger: {id}. Use the 'fingers' command to list them."
+msgstr "Dedo desconhecido: {id}. Use o comando 'fingers' para ver a lista."
+
+msgid "The system may ask for your password."
+msgstr "O sistema pode pedir sua senha."
+
+msgid "Touch the reader with the finger you want to test."
+msgstr "Encoste no leitor o dedo que você quer testar."
+
+msgid "Touch the reader with the finger you chose."
+msgstr "Encoste no leitor o dedo escolhido."
+
+msgid "Swipe the finger you chose over the reader."
+msgstr "Deslize no leitor o dedo escolhido."
+
+msgid "Swipe the finger you want to test over the reader."
+msgstr "Deslize no leitor o dedo que você quer testar."
+
+msgid "The reader is ready."
+msgstr "O leitor está pronto."

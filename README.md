@@ -37,6 +37,26 @@ sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 \
     fprintd libpam-fprintd flatpak flatpak-builder git
 ```
 
+Ferramentas de teste e lint (o `pytest` precisa ser o do sistema, que enxerga o PyGObject):
+
+```sh
+sudo apt install python3-pytest ruff   # ou: snap install ruff
+python3 -m pytest                      # roda sem leitor e sem fprintd
+ruff check . && ruff format --check .
+```
+
+Ferramenta de diagnóstico (só para desenvolvimento) para exercitar o núcleo pelo terminal:
+
+```sh
+tools/fingerprints-diag --lang pt_BR status                      # leitor real
+tools/fingerprints-diag --lang pt_BR enroll left-index-finger
+tools/fingerprints-diag --fake flaky --lang pt_BR enroll left-thumb   # leitor simulado
+tools/fingerprints-diag --help
+```
+
+Cenários do leitor simulado: `empty`, `enrolled`, `swipe`, `no-reader`, `no-service`, `busy`,
+`auth-denied`, `flaky`, `disconnect` (também via `FINGERPRINTS_FAKE_READER=<cenário>`).
+
 O projeto usa [Spec Kit](https://github.com/github/spec-kit) (spec-driven development). Os
 princípios estão em [`.specify/memory/constitution.md`](.specify/memory/constitution.md) e a
 orientação inicial do produto em [`docs/`](docs/).

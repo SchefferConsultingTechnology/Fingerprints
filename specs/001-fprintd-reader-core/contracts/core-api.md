@@ -43,6 +43,7 @@ class ReaderService:
 |---|---|
 | `get_status` | Não reserva o leitor por mais que o necessário para ler `enroll_stages` (Claim/Release curto, sem ação). Sempre entrega um `ReaderStatus` (FR-001..003). Se houver operação ativa, usa os dados já conhecidos sem tocar no leitor. |
 | `enroll` | Se `busy` → evento final `OPERATION_IN_PROGRESS`. Se o dedo já está cadastrado e `replace=False` → evento final `FINGER_ALREADY_ENROLLED` sem tocar no leitor (FR-008). Com `replace=True` apaga o dedo e então cadastra. Emite um `ProgressEvent` por resposta do leitor; último evento tem `final=True` (FR-005..007). |
+| (cadastro e teste) | Depois da autorização, o primeiro evento é `READY` (não final, progresso 0, mensagem "encoste/deslize o dedo…"): é o momento de pedir o toque. Não é emitido se a operação for recusada antes. |
 | `verify` | `finger=None` testa qualquer dedo. Sem dedos cadastrados → `NO_ENROLLED_PRINTS` sem tocar no leitor (FR-011). Respostas de nova leitura geram eventos não finais (FR-010). |
 | `delete` | Dedo não cadastrado → `FINGER_NOT_ENROLLED` sem tocar no leitor. Sucesso → `DELETED` (FR-012). |
 | `delete_all` | Sucesso → `DELETED`, inclusive quando já não havia dedos. |

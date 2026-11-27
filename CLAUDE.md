@@ -20,6 +20,12 @@ Repositório: github.com/SchefferConsultingTechnology/Fingerprints.
 - Cabeçalho `# SPDX-License-Identifier: GPL-3.0-or-later` em todo arquivo de código.
 - Commits no formato Conventional Commits.
 
+## Feature ativa
+
+`001-fprintd-reader-core` — núcleo (`src/core`), plano em `specs/001-fprintd-reader-core/plan.md`.
+Testes: `python3 -m pytest`; lint: `ruff check . && ruff format --check .`;
+diagnóstico: `tools/fingerprints-diag [--fake CENÁRIO] status`.
+
 ## Fluxo Spec Kit
 
 `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` →

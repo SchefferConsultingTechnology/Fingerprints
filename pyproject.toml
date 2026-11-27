@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Tool configuration only (no Python packaging): see specs/001-fprintd-reader-core/research.md R12.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-include = ["tools/fingerprints-diag"]
+extend-exclude = [".specify", "specs", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint.isort]
+known-first-party = ["fingerprints", "conftest", "service", "contract"]

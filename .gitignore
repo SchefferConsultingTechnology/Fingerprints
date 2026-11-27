@@ -24,3 +24,4 @@ htmlcov/
 .idea/
 *.swp
 .claude/settings.local.json
+po/fingerprints.pot

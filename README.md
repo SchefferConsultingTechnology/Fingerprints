@@ -6,7 +6,9 @@ App livre para cadastrar, testar e gerenciar digitais no Linux, com visual nativ
 (GTK4 + libadwaita). Ele não substitui a biometria do sistema: usa o mesmo serviço
 [`fprintd`](https://fprint.freedesktop.org/) que o GNOME já usa.
 
-> Status: em preparação (Fase 0). Ainda não há versão para instalar.
+> Status: em desenvolvimento (Fase 2, interface). Ainda não há versão para instalar.
+
+![Escolha do dedo no desenho das mãos](docs/screenshots/maos.png)
 
 ## O que o app vai fazer (MVP)
 
@@ -68,6 +70,20 @@ data/        telas (.blp), ícones, .desktop, metainfo
 po/          traduções (gettext)
 tests/       testes do núcleo com leitor simulado
 ```
+
+## Rodar o app a partir do código
+
+```sh
+meson setup _build                       # uma vez
+meson compile -C _build
+meson devenv -C _build fingerprints      # leitor real
+FINGERPRINTS_FAKE_READER=enrolled meson devenv -C _build fingerprints   # leitor simulado
+meson test -C _build                     # testes
+```
+
+| Cadastro guiado | Lista alternativa |
+|---|---|
+| ![Cadastro concluído](docs/screenshots/cadastro-concluido.png) | ![Lista de dedos](docs/screenshots/lista.png) |
 
 ## Reportar problemas
 

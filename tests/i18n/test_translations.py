@@ -35,9 +35,9 @@ def pot(tmp_path_factory):
     out = tmp_path_factory.mktemp("pot") / "fingerprints.pot"
     result = _run(
         "xgettext",
-        "--language=Python",
         "--keyword=_",
         "--keyword=N_",
+        "--keyword=C_:1c,2",
         "--from-code=UTF-8",
         "--files-from=po/POTFILES",
         "-o",

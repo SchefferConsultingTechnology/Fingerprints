@@ -45,6 +45,7 @@ def test_dbus_is_only_used_in_fprint_py(path):
 def project_sources():
     files = [*ROOT.joinpath("src").rglob("*.py"), *ROOT.joinpath("tests").rglob("*.py")]
     files.append(ROOT / "tools" / "fingerprints-diag")
+    files.extend(ROOT.joinpath("tools").glob("*.py"))
     return sorted(files)
 
 

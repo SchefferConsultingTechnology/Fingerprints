@@ -1,3 +1,16 @@
 src/core/fingers.py
 src/core/messages.py
-tools/fingerprints-diag
+src/core/flows.py
+src/gnome/dialogs.py
+src/gnome/enroll_page.py
+src/gnome/fingers_list.py
+src/gnome/flow_widgets.py
+src/gnome/hands_view.py
+src/gnome/main.py
+src/gnome/verify_page.py
+src/gnome/window.py
+data/ui/window.blp
+data/ui/enroll-page.blp
+data/ui/verify-page.blp
+data/ui/fingers-list.blp
+tools/fingerprints_diag.py

@@ -1,0 +1,25 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Instruction tone (enroll/test pages). Colours come from libadwaita variables. */
+.flow-instruction.positive,
+.status-icon.positive {
+  color: var(--accent-color);
+}
+
+.flow-instruction.warning,
+.status-icon.warning {
+  color: var(--warning-color);
+}
+
+.flow-instruction.error,
+.status-icon.error {
+  color: var(--error-color);
+}
+
+.status-icon {
+  color: alpha(currentColor, 0.55);
+}
+
+.hands-view {
+  min-height: 160px;
+}

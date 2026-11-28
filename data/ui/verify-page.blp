@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $VerifyPage: Adw.NavigationPage {
+  title: _("Test Fingerprint");
+  can-pop: false;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-back-button: false;
+
+      [start]
+      Button cancel_button {
+        label: _("_Cancel");
+        use-underline: true;
+      }
+    }
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 560;
+
+        child: Box {
+          orientation: vertical;
+          spacing: 18;
+          valign: center;
+          margin-top: 24;
+          margin-bottom: 24;
+          margin-start: 12;
+          margin-end: 12;
+
+          Image status_icon {
+            icon-name: "auth-fingerprint-symbolic";
+            pixel-size: 128;
+
+            styles [
+              "status-icon",
+            ]
+          }
+
+          Label instruction_label {
+            wrap: true;
+            justify: center;
+
+            styles [
+              "title-2",
+              "flow-instruction",
+            ]
+          }
+
+          Adw.Spinner spinner {
+            width-request: 32;
+            height-request: 32;
+            halign: center;
+          }
+
+          Box actions_box {
+            spacing: 12;
+            halign: center;
+          }
+        };
+      };
+    };
+  };
+}

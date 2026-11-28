@@ -4,8 +4,7 @@
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-include = ["tools/fingerprints-diag"]
-extend-exclude = [".specify", "specs", "docs"]
+extend-exclude = [".specify", "specs", "docs", "_build"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM"]

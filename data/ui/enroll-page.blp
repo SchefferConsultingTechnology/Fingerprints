@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $EnrollPage: Adw.NavigationPage {
+  title: _("Enroll");
+  can-pop: false;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-back-button: false;
+
+      [start]
+      Button cancel_button {
+        label: _("_Cancel");
+        use-underline: true;
+      }
+    }
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 560;
+
+        child: Box {
+          orientation: vertical;
+          spacing: 18;
+          margin-top: 12;
+          margin-bottom: 24;
+          margin-start: 12;
+          margin-end: 12;
+
+          $HandsView hands_view {
+            height-request: 280;
+            hexpand: true;
+          }
+
+          Label progress_label {
+            styles [
+              "title-1",
+              "numeric",
+            ]
+          }
+
+          ProgressBar progress_bar {}
+
+          Box {
+            spacing: 12;
+            halign: center;
+
+            Adw.Spinner spinner {
+              width-request: 24;
+              height-request: 24;
+            }
+
+            Label instruction_label {
+              wrap: true;
+              justify: center;
+
+              styles [
+                "title-4",
+                "flow-instruction",
+              ]
+            }
+          }
+
+          Box actions_box {
+            spacing: 12;
+            halign: center;
+            homogeneous: false;
+          }
+        };
+      };
+    };
+  };
+}

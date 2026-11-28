@@ -1,0 +1,267 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $FingerprintsWindow: Adw.ApplicationWindow {
+  default-width: 760;
+  default-height: 680;
+  width-request: 360;
+  height-request: 480;
+  title: _("Fingerprints");
+
+  Adw.Breakpoint {
+    condition ("max-width: 560sp")
+
+    setters {
+      hands_view.layout: "stacked";
+    }
+  }
+
+  content: Adw.ToastOverlay toast_overlay {
+    child: Adw.NavigationView navigation {
+      Adw.NavigationPage main_page {
+        title: _("Fingerprints");
+        tag: "main";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar header {
+            [start]
+            Adw.ToggleGroup view_toggle {
+              visible: false;
+              tooltip-text: _("Show as hands or as a list (Ctrl+L)");
+
+              Adw.Toggle {
+                name: "hands";
+                icon-name: "auth-fingerprint-symbolic";
+                tooltip: _("Hands");
+              }
+
+              Adw.Toggle {
+                name: "list";
+                icon-name: "view-list-symbolic";
+                tooltip: _("List");
+              }
+            }
+
+            title-widget: Adw.WindowTitle window_title {
+              title: _("Fingerprints");
+            };
+
+            [end]
+            MenuButton {
+              primary: true;
+              icon-name: "open-menu-symbolic";
+              tooltip-text: _("Main Menu");
+              menu-model: primary_menu;
+            }
+          }
+
+          content: Stack main_stack {
+            transition-type: crossfade;
+
+            StackPage {
+              name: "loading";
+
+              child: Adw.StatusPage {
+                title: _("Looking for the Reader…");
+
+                child: Adw.Spinner {
+                  width-request: 48;
+                  height-request: 48;
+                  halign: center;
+                };
+              };
+            }
+
+            StackPage {
+              name: "no-service";
+
+              child: Adw.StatusPage no_service_page {
+                icon-name: "dialog-warning-symbolic";
+                title: _("Fingerprint Service Not Installed");
+
+                child: Box {
+                  orientation: vertical;
+                  spacing: 18;
+                  halign: center;
+
+                  Box {
+                    styles [
+                      "linked",
+                    ]
+
+                    Entry install_entry {
+                      editable: false;
+                      width-chars: 38;
+                      text: "sudo apt install fprintd libpam-fprintd";
+
+                      accessibility {
+                        label: _("Installation command");
+                      }
+                    }
+
+                    Button {
+                      icon-name: "edit-copy-symbolic";
+                      tooltip-text: _("Copy Command");
+                      action-name: "win.copy-install";
+                    }
+                  }
+
+                  Button {
+                    label: _("_Search Again");
+                    use-underline: true;
+                    halign: center;
+                    action-name: "win.rescan";
+
+                    styles [
+                      "pill",
+                      "suggested-action",
+                    ]
+                  }
+                };
+              };
+            }
+
+            StackPage {
+              name: "no-reader";
+
+              child: Adw.StatusPage no_reader_page {
+                icon-name: "auth-fingerprint-symbolic";
+                title: _("No Fingerprint Reader");
+
+                child: Box {
+                  orientation: vertical;
+                  spacing: 12;
+                  halign: center;
+
+                  Button {
+                    label: _("_Search Again");
+                    use-underline: true;
+                    halign: center;
+                    action-name: "win.rescan";
+
+                    styles [
+                      "pill",
+                      "suggested-action",
+                    ]
+                  }
+
+                  LinkButton {
+                    label: _("Supported readers");
+                    uri: "https://fprint.freedesktop.org/supported-devices.html";
+                  }
+                };
+              };
+            }
+
+            StackPage {
+              name: "error";
+
+              child: Adw.StatusPage error_page {
+                icon-name: "dialog-warning-symbolic";
+                title: _("Something Went Wrong");
+
+                child: Button {
+                  label: _("_Try Again");
+                  use-underline: true;
+                  halign: center;
+                  action-name: "win.rescan";
+
+                  styles [
+                    "pill",
+                  ]
+                };
+              };
+            }
+
+            StackPage {
+              name: "hands";
+
+              child: ScrolledWindow {
+                hscrollbar-policy: never;
+
+                child: Adw.Clamp {
+                  maximum-size: 900;
+
+                  child: Box {
+                    orientation: vertical;
+                    spacing: 12;
+                    margin-top: 18;
+                    margin-bottom: 24;
+                    margin-start: 12;
+                    margin-end: 12;
+
+                    Label {
+                      label: _("Choose a Finger");
+                      wrap: true;
+
+                      styles [
+                        "title-2",
+                      ]
+                    }
+
+                    Label hint_label {
+                      label: _("Click a finger without a fingerprint to enroll it. Fingers with a check mark already have one.");
+                      wrap: true;
+                      justify: center;
+
+                      styles [
+                        "dim-label",
+                      ]
+                    }
+
+                    Stack hands_mode_stack {
+                      transition-type: crossfade;
+
+                      StackPage {
+                        name: "hands";
+
+                        child: $HandsView hands_view {
+                          hexpand: true;
+                          valign: start;
+                        };
+                      }
+
+                      StackPage {
+                        name: "list";
+
+                        child: $FingersList fingers_list {};
+                      }
+                    }
+                  };
+                };
+              };
+            }
+          };
+        };
+      }
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Search Again");
+      action: "win.rescan";
+    }
+
+    item {
+      label: _("_Delete All Fingerprints…");
+      action: "win.delete-all";
+    }
+  }
+
+  section {
+    item {
+      label: _("_About Fingerprints");
+      action: "app.about";
+    }
+
+    item {
+      label: _("_Quit");
+      action: "app.quit";
+    }
+  }
+}

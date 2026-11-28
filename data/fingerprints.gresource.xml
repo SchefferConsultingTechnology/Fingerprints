@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<gresources>
+  <gresource prefix="/io/github/SchefferConsultingTechnology/Fingerprints">
+    <file preprocess="xml-stripblanks">ui/window.ui</file>
+    <file preprocess="xml-stripblanks">ui/enroll-page.ui</file>
+    <file preprocess="xml-stripblanks">ui/verify-page.ui</file>
+    <file preprocess="xml-stripblanks">ui/fingers-list.ui</file>
+    <file>style.css</file>
+    <file>hands/hands.svg</file>
+  </gresource>
+</gresources>

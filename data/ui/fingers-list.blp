@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $FingersList: Adw.Bin {
+  child: Box {
+    orientation: vertical;
+    spacing: 18;
+
+    Adw.PreferencesGroup left_group {
+      title: _("Left Hand");
+    }
+
+    Adw.PreferencesGroup right_group {
+      title: _("Right Hand");
+    }
+  };
+}

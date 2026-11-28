@@ -22,9 +22,11 @@ Repositório: github.com/SchefferConsultingTechnology/Fingerprints.
 
 ## Feature ativa
 
-`001-fprintd-reader-core` — núcleo (`src/core`), plano em `specs/001-fprintd-reader-core/plan.md`.
-Testes: `python3 -m pytest`; lint: `ruff check . && ruff format --check .`;
-diagnóstico: `tools/fingerprints-diag [--fake CENÁRIO] status`.
+`002-gnome-mvp-ui` — interface GNOME (`src/gnome`, `data/`), plano em
+`specs/002-gnome-mvp-ui/plan.md`. Lógica de tela sem GTK em `src/core/flows.py` e
+`src/core/handart.py`. Build: `meson setup _build && meson compile -C _build`;
+rodar: `meson devenv -C _build fingerprints` (simulado: `FINGERPRINTS_FAKE_READER=empty`).
+Testes: `python3 -m pytest` / `meson test -C _build`; lint: `ruff check . && ruff format --check .`.
 
 ## Fluxo Spec Kit
 

@@ -137,6 +137,19 @@ def test_delete_updates_the_hands(app):
     window.destroy()
 
 
+def test_main_pages_fit_the_minimum_width(app):
+    """Regression: the install command entry made the window need 375 px (minimum is 360)."""
+    from gi.repository import Gtk
+
+    window, _ = make_window(app)
+    run_until(lambda: window.main_stack.get_visible_child_name() == "hands")
+    for page in window.main_stack.get_pages():
+        child = page.get_child()
+        minimum = child.measure(Gtk.Orientation.HORIZONTAL, -1)[0]
+        assert minimum <= 360, f"{page.get_name()} needs {minimum} px"
+    window.destroy()
+
+
 def test_result_buttons_get_a_real_size(app):
     """Regression: buttons added to a hidden box were left with a 0-width allocation."""
     import time

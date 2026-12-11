@@ -3,13 +3,15 @@
 #
 # Roteiro guiado de validação da Fase 2 (interface) no leitor real e com o Orca
 # (specs/002-gnome-mvp-ui/quickstart.md §3 e §4).
-# Uso: tools/validar-fase2.sh
+# Uso: tools/validar-fase2.sh            (todos os passos; recomeça o log)
+#      tools/validar-fase2.sh 9 10      (só os passos dados; acrescenta ao log)
 # Grava o resultado em specs/002-gnome-mvp-ui/validacao-manual.log
 
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$ROOT/specs/002-gnome-mvp-ui/validacao-manual.log"
 APP_PID=""
+ONLY=" $* "
 
 bold() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 
@@ -34,6 +36,9 @@ trap stop_app EXIT
 # step NUM "título" "o que fazer (pode ter várias linhas)" "o que deve acontecer"
 step() {
     local num="$1" title="$2" todo="$3" expected="$4"
+    if [[ "$ONLY" != "  " && "$ONLY" != *" $num "* ]]; then
+        return
+    fi
     bold "Passo $num — $title"
     printf '  Faça:\n%s\n' "$(sed 's/^/    /' <<<"$todo")"
     printf '  Esperado:\n%s\n' "$(sed 's/^/    /' <<<"$expected")"
@@ -57,15 +62,22 @@ reader_status() {
     "$ROOT/tools/fingerprints-diag" --lang pt_BR status 2>&1 | tee -a "$LOG"
 }
 
-: >"$LOG"
-: >"$LOG.app"
-echo "Validação manual da Fase 2 — $(date '+%Y-%m-%d %H:%M')" | tee -a "$LOG"
+if [[ "$ONLY" == "  " ]]; then
+    : >"$LOG"
+    : >"$LOG.app"
+    echo "Validação manual da Fase 2 — $(date '+%Y-%m-%d %H:%M')" | tee -a "$LOG"
+else
+    printf '\n' >>"$LOG"
+    echo "Repetição dos passos$ONLY— $(date '+%Y-%m-%d %H:%M') (LANGUAGE=${LANGUAGE:-padrão do sistema})" | tee -a "$LOG"
+fi
 echo "Leitor: $(lsusb | grep -iE 'synaptics|finger|goodix|elan|validity' | head -1)" | tee -a "$LOG"
 
 bold "Antes de começar"
 echo "  - O app será aberto numa janela. Deixe este terminal visível ao lado."
 echo "  - Quando a janela de senha aparecer, digite a senha (exceto onde o passo disser)."
-echo "  - Estado inicial esperado: indicador esquerdo e indicador direito cadastrados."
+if [[ "$ONLY" == "  " ]]; then
+    echo "  - Estado inicial esperado: indicador esquerdo e indicador direito cadastrados."
+fi
 reader_status
 read -r -p "  Continuar? [s/n]: " start
 [[ "$start" == "s" ]] || exit 0
@@ -123,11 +135,14 @@ o teste funciona."
 
 step 9 "Fechar no meio de um cadastro" \
 "Clique no INDICADOR ESQUERDO, digite a senha, encoste 2 vezes e FECHE a janela (X)." \
-"A janela some na hora. Logo abaixo, o status do leitor deve responder normalmente
-(leitor livre), sem o indicador esquerdo."
-sleep 1
-reader_status
-APP_PID=""
+"O app fecha por completo na hora (é o esperado: ele tem uma janela só).
+Logo abaixo, o status do leitor responde sem demora (leitor liberado),
+e o indicador esquerdo NÃO aparece (o cadastro interrompido não foi gravado)."
+if [[ "$ONLY" == "  " || "$ONLY" == *" 9 "* ]]; then
+    sleep 1
+    reader_status
+    APP_PID=""
+fi
 
 start_app
 step 10 "Só teclado + Orca" \

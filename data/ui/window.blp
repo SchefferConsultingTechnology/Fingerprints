@@ -93,7 +93,8 @@ template $FingerprintsWindow: Adw.ApplicationWindow {
 
                     Entry install_entry {
                       editable: false;
-                      width-chars: 38;
+                      width-chars: 12;
+                      max-width-chars: 38;
                       text: "sudo apt install fprintd libpam-fprintd";
 
                       accessibility {

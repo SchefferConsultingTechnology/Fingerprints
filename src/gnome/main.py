@@ -30,6 +30,8 @@ class FingerprintsApplication(Adw.Application):
 
     def do_startup(self):
         Adw.Application.do_startup(self)
+        # Windows and dialogs use the installed app icon (X11 has no other way to find it).
+        Gtk.Window.set_default_icon_name(APPLICATION_ID)
         css = Gtk.CssProvider()
         css.load_from_resource(f"{RESOURCE_PREFIX}/style.css")
         Gtk.StyleContext.add_provider_for_display(

@@ -58,8 +58,8 @@ identifica pelo ID
 
 **⚠️ CRITICAL**: US1, US2 e US4 dependem desta fase; US3 só depende da Phase 1
 
-- [ ] T003 Em `meson.build` (raiz): `gnome.post_install(gtk_update_icon_cache: true, update_desktop_database: true)`; em `data/meson.build`: `desktop_file_validate = find_program('desktop-file-validate', required: false)` e `appstreamcli = find_program('appstreamcli', required: false)` (testes só quando o programa existir) e `install_subdir('icons/hicolor', install_dir: get_option('datadir') / 'icons')` (pasta criada em T005/T006)
-- [ ] T004 Em `src/gnome/main.py`: chamar `Gtk.Window.set_default_icon_name(APPLICATION_ID)` antes de criar a janela (R10)
+- [X] T003 Em `meson.build` (raiz): `gnome.post_install(gtk_update_icon_cache: true, update_desktop_database: true)`; em `data/meson.build`: `desktop_file_validate = find_program('desktop-file-validate', required: false)` e `appstreamcli = find_program('appstreamcli', required: false)` (testes só quando o programa existir); a instalação dos ícones foi para T006, depois de a pasta existir (análise F1)
+- [X] T004 Em `src/gnome/main.py`: chamar `Gtk.Window.set_default_icon_name(APPLICATION_ID)` antes de criar a janela (R10)
 
 **Checkpoint**: `meson setup _build --wipe && meson compile -C _build` sem erros
 
@@ -73,8 +73,8 @@ identifica pelo ID
 instalar em `~/.local`, buscar "digital"/"fingerprint", abrir, conferir o dock, desinstalar
 
 - [ ] T005 [P] [US1] Criar `tools/gen-app-icon.py` (SPDX, só biblioteca padrão): lê `data/hands/hands.svg` (palma esquerda + cinco dedos) e gera `data/icons/hicolor/scalable/apps/<ID>.svg` em 128×128 no estilo GNOME (R11): mão clara com contorno, base com leve volume, ponta do indicador com sulcos de digital na cor de destaque `#3584e4`; comentário XML com SPDX e "gerado por tools/gen-app-icon.py, ajustado à mão"
-- [ ] T006 [P] [US1] Criar `data/icons/hicolor/symbolic/apps/<ID>-symbolic.svg` (16×16, uma cor `#2e3436`, só contornos: mão e ponta do indicador marcada; sem traços < 1 px), com SPDX
-- [ ] T007 [US1] Conferir os ícones renderizados em 16, 32, 64 e 128 px, nos temas claro e escuro (ex.: `rsvg-convert -w N` ou pelo script de capturas), e ajustar o SVG até ficar legível; registrar a conferência nas Notes
+- [ ] T006 [P] [US1] Criar `data/icons/hicolor/symbolic/apps/<ID>-symbolic.svg` (16×16, uma cor `#2e3436`, só contornos: mão e ponta do indicador marcada; sem traços < 1 px), com SPDX; em `data/meson.build`, `install_subdir('icons/hicolor', install_dir: get_option('datadir') / 'icons')`; em `src/meson.build`, `devenv.prepend('XDG_DATA_DIRS', meson.project_source_root() / 'data')` para o ícone aparecer também no `meson devenv`
+- [ ] T007 [US1] Conferir os ícones renderizados em 16, 32, 64 e 128 px, nos temas claro, escuro e de contraste alto (análise C6) (ex.: `rsvg-convert -w N` ou pelo script de capturas), e ajustar o SVG até ficar legível; registrar a conferência nas Notes
 - [ ] T008 [US1] Criar `data/<ID>.desktop.in` conforme [contracts/packaging.md](contracts/packaging.md) (Name, GenericName, Comment, Keywords, Exec, Icon, Terminal, Type, Categories, StartupNotify), com `Keywords` marcadas para tradução e comentário de tradutor explicando que são termos de busca separados por `;`
 - [ ] T009 [US1] Em `data/meson.build`: `i18n.merge_file(input: '<ID>.desktop.in', output: '<ID>.desktop', type: 'desktop', po_dir: '../po', install: true, install_dir: get_option('datadir') / 'applications')` e `test('validate-desktop', desktop_file_validate, args: [desktop_file])` quando o programa existir
 - [ ] T010 [US1] Acrescentar `data/<ID>.desktop.in` ao `po/POTFILES`, regenerar `po/fingerprints.pot` (`meson compile -C _build fingerprints-pot`) e traduzir em `po/pt_BR.po` (Comment "Configure o login por digital"; Keywords `digital;impressão digital;biometria;login;fingerprint;`)

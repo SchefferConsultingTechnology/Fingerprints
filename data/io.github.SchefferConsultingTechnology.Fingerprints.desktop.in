@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Name=Fingerprints
+GenericName=Fingerprint Setup
+Comment=Set up fingerprint login
+# Translators: search terms separated by semicolons; keep the final semicolon and add your own words.
+Keywords=fingerprint;biometrics;login;fprint;fingers;
+Exec=fingerprints
+Icon=io.github.SchefferConsultingTechnology.Fingerprints
+Terminal=false
+Type=Application
+Categories=GTK;GNOME;Settings;HardwareSettings;
+StartupNotify=true

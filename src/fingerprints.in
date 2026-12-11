@@ -16,6 +16,8 @@ RESOURCE = os.environ.get("FINGERPRINTS_RESOURCE", os.path.join(PKGDATADIR, "fin
 def _load_package() -> None:
     source = os.environ.get("FINGERPRINTS_SOURCE_DIR")
     if not source:
+        # Installed copy: leave no __pycache__ behind, so uninstalling removes everything.
+        sys.dont_write_bytecode = True
         sys.path.insert(1, PKGDATADIR)
         return
     # Running from the source tree (meson devenv): src/ is the "fingerprints" package.

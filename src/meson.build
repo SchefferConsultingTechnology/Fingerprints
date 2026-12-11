@@ -28,4 +28,8 @@ devenv.prepend('PATH', meson.current_build_dir())
 devenv.set('FINGERPRINTS_SOURCE_DIR', meson.current_source_dir())
 devenv.set('FINGERPRINTS_RESOURCE', meson.project_build_root() / 'data' / 'fingerprints.gresource')
 devenv.set('FINGERPRINTS_LOCALEDIR', meson.project_build_root() / 'po')
+# App icon from the source tree (data/icons/hicolor).
+devenv.prepend('XDG_DATA_DIRS', meson.project_source_root() / 'data')
+# Keep the system defaults when the variable was not set (XDG Base Directory spec).
+devenv.append('XDG_DATA_DIRS', '/usr/local/share', '/usr/share')
 meson.add_devenv(devenv)

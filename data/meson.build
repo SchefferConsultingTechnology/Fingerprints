@@ -5,6 +5,23 @@ subdir('ui')
 desktop_file_validate = find_program('desktop-file-validate', required: false)
 appstreamcli = find_program('appstreamcli', required: false)
 
+desktop_file = i18n.merge_file(
+  input: application_id + '.desktop.in',
+  output: application_id + '.desktop',
+  type: 'desktop',
+  po_dir: '../po',
+  install: true,
+  install_dir: get_option('datadir') / 'applications',
+)
+if desktop_file_validate.found()
+  test('validate-desktop', desktop_file_validate, args: [desktop_file])
+endif
+
+install_subdir(
+  'icons/hicolor',
+  install_dir: get_option('datadir') / 'icons',
+)
+
 gnome.compile_resources(
   'fingerprints',
   'fingerprints.gresource.xml',

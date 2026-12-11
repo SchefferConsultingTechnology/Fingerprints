@@ -72,13 +72,13 @@ identifica pelo ID
 **Independent Test**: [quickstart.md §2](quickstart.md#2-instalação-a-partir-do-código) —
 instalar em `~/.local`, buscar "digital"/"fingerprint", abrir, conferir o dock, desinstalar
 
-- [ ] T005 [P] [US1] Criar `tools/gen-app-icon.py` (SPDX, só biblioteca padrão): lê `data/hands/hands.svg` (palma esquerda + cinco dedos) e gera `data/icons/hicolor/scalable/apps/<ID>.svg` em 128×128 no estilo GNOME (R11): mão clara com contorno, base com leve volume, ponta do indicador com sulcos de digital na cor de destaque `#3584e4`; comentário XML com SPDX e "gerado por tools/gen-app-icon.py, ajustado à mão"
-- [ ] T006 [P] [US1] Criar `data/icons/hicolor/symbolic/apps/<ID>-symbolic.svg` (16×16, uma cor `#2e3436`, só contornos: mão e ponta do indicador marcada; sem traços < 1 px), com SPDX; em `data/meson.build`, `install_subdir('icons/hicolor', install_dir: get_option('datadir') / 'icons')`; em `src/meson.build`, `devenv.prepend('XDG_DATA_DIRS', meson.project_source_root() / 'data')` para o ícone aparecer também no `meson devenv`
-- [ ] T007 [US1] Conferir os ícones renderizados em 16, 32, 64 e 128 px, nos temas claro, escuro e de contraste alto (análise C6) (ex.: `rsvg-convert -w N` ou pelo script de capturas), e ajustar o SVG até ficar legível; registrar a conferência nas Notes
-- [ ] T008 [US1] Criar `data/<ID>.desktop.in` conforme [contracts/packaging.md](contracts/packaging.md) (Name, GenericName, Comment, Keywords, Exec, Icon, Terminal, Type, Categories, StartupNotify), com `Keywords` marcadas para tradução e comentário de tradutor explicando que são termos de busca separados por `;`
-- [ ] T009 [US1] Em `data/meson.build`: `i18n.merge_file(input: '<ID>.desktop.in', output: '<ID>.desktop', type: 'desktop', po_dir: '../po', install: true, install_dir: get_option('datadir') / 'applications')` e `test('validate-desktop', desktop_file_validate, args: [desktop_file])` quando o programa existir
-- [ ] T010 [US1] Acrescentar `data/<ID>.desktop.in` ao `po/POTFILES`, regenerar `po/fingerprints.pot` (`meson compile -C _build fingerprints-pot`) e traduzir em `po/pt_BR.po` (Comment "Configure o login por digital"; Keywords `digital;impressão digital;biometria;login;fingerprint;`)
-- [ ] T011 [US1] Rodar [quickstart.md §2](quickstart.md#2-instalação-a-partir-do-código): `meson setup _inst --prefix="$HOME/.local" && meson install -C _inst`; conferir que o `.desktop`, o metainfo (quando existir), os ícones, o lançador e as traduções ficam instalados, que o app abre pelo lançador instalado (sem `meson devenv`) e que `ninja -C _inst uninstall` remove tudo; corrigir caminhos em `src/meson.build`/`data/meson.build` se algo faltar
+- [X] T005 [P] [US1] Criar `tools/gen-app-icon.py` (SPDX, só biblioteca padrão): lê `data/hands/hands.svg` (palma esquerda + cinco dedos) e gera `data/icons/hicolor/scalable/apps/<ID>.svg` em 128×128 no estilo GNOME (R11): mão clara com contorno, base com leve volume, ponta do indicador com sulcos de digital na cor de destaque `#3584e4`; comentário XML com SPDX e "gerado por tools/gen-app-icon.py, ajustado à mão"
+- [X] T006 [P] [US1] Criar `data/icons/hicolor/symbolic/apps/<ID>-symbolic.svg` (16×16, uma cor `#2e3436`, só contornos: mão e ponta do indicador marcada; sem traços < 1 px), com SPDX; em `data/meson.build`, `install_subdir('icons/hicolor', install_dir: get_option('datadir') / 'icons')`; em `src/meson.build`, `devenv.prepend('XDG_DATA_DIRS', meson.project_source_root() / 'data')` para o ícone aparecer também no `meson devenv`
+- [X] T007 [US1] Conferir os ícones renderizados em 16, 32, 64 e 128 px, nos temas claro, escuro e de contraste alto (análise C6) (ex.: `rsvg-convert -w N` ou pelo script de capturas), e ajustar o SVG até ficar legível; registrar a conferência nas Notes
+- [X] T008 [US1] Criar `data/<ID>.desktop.in` conforme [contracts/packaging.md](contracts/packaging.md) (Name, GenericName, Comment, Keywords, Exec, Icon, Terminal, Type, Categories, StartupNotify), com `Keywords` marcadas para tradução e comentário de tradutor explicando que são termos de busca separados por `;`
+- [X] T009 [US1] Em `data/meson.build`: `i18n.merge_file(input: '<ID>.desktop.in', output: '<ID>.desktop', type: 'desktop', po_dir: '../po', install: true, install_dir: get_option('datadir') / 'applications')` e `test('validate-desktop', desktop_file_validate, args: [desktop_file])` quando o programa existir
+- [X] T010 [US1] Acrescentar `data/<ID>.desktop.in` ao `po/POTFILES`, regenerar `po/fingerprints.pot` (`meson compile -C _build fingerprints-pot`) e traduzir em `po/pt_BR.po` (Comment "Configure o login por digital"; Keywords `digital;impressão digital;biometria;login;fingerprint;`)
+- [X] T011 [US1] Rodar [quickstart.md §2](quickstart.md#2-instalação-a-partir-do-código): `meson setup _inst --prefix="$HOME/.local" && meson install -C _inst`; conferir que o `.desktop`, o metainfo (quando existir), os ícones, o lançador e as traduções ficam instalados, que o app abre pelo lançador instalado (sem `meson devenv`) e que `ninja -C _inst uninstall` remove tudo; corrigir caminhos em `src/meson.build`/`data/meson.build` se algo faltar
 
 **Checkpoint**: app instalável a partir do código, encontrado no menu com ícone próprio
 
@@ -228,3 +228,23 @@ US3 (comando por distribuição) → US4 (página da loja) → US5 (VMs) → Pol
 - Tarefas marcadas **requer o autor** (T017, T032, T034, T035) dependem do leitor, da sessão
   gráfica ou das VMs; os resultados ficam registrados aqui.
 - Pendência herdada da Fase 2: T042 (Orca em português) em `specs/002-gnome-mvp-ui/tasks.md`.
+
+### Registro da implementação
+
+- **US1 (2026-12-11)**
+  - Ícones gerados por `tools/gen-app-icon.py`. A arte das mãos do app tem a escala da janela (a
+    ponta do indicador teria ~10 px num ícone de 128), então o gerador redesenha a mão com as mesmas
+    formas (dedos em cápsula, palma arredondada) em proporção de ícone, indicador mais largo e três
+    sulcos azuis na ponta.
+  - T007: conferidos em 16/32/64/128 px sobre fundo claro, escuro e preto (o preto simula o contraste
+    alto; o tema de contraste alto do GNOME não troca ícones coloridos e recolore o simbólico). A
+    digital aparece de 32 px para cima; em 16 px a mão continua reconhecível. Ajuste fino no Inkscape
+    fica a critério do autor.
+  - T011: instalação num prefixo temporário (não em `~/.local`, para não mexer no menu do autor):
+    lançador, recursos, tradução, `.desktop`, ícones (encontrados pelo tema de ícones pelo ID) e
+    metainfo (quando existir) instalados; app abre pelo lançador instalado com o leitor simulado;
+    `ninja uninstall` remove tudo, exceto os caches de ícones/atalhos que o próprio Meson recria.
+    O lançador instalado deixou de gravar `__pycache__` (sobrava após desinstalar).
+  - Pendente do autor (quickstart §2): busca no menu, ícone no dock e no alternador na sessão real.
+  - `merge_file` não refaz o `.desktop` quando só o `.po` muda (build incremental); um build limpo
+    sai certo.

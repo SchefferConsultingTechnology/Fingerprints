@@ -193,7 +193,11 @@ de cada uma registrado nas notas das tarefas.
   e não conta no tempo de SC-004.
 - **Idioma sem tradução** → atalho, metadados e app em inglês.
 - **Versões instaladas lado a lado** (a partir do código e Flatpak) → ambas funcionam; não é
-  exigido esconder uma da outra.
+  exigido esconder uma da outra. Como têm o mesmo ID, o menu mostra um só atalho (o de
+  `~/.local/share` tem precedência); `flatpak run <ID>` abre o Flatpak de qualquer jeito.
+- **Permissão do D-Bus retirada pelo usuário** (`flatpak override --no-system-talk-name=…`) →
+  o app não trava: o sandbox esconde o serviço (erro `ServiceUnknown`), então aparece a página
+  "serviço não instalado", a mesma de quando o `fprintd` falta; não é exigido distinguir os casos.
 - **Janela estreita na página "serviço não instalado" com comandos longos** (ex.: openSUSE,
   Silverblue) → o comando continua legível/rolável e a página cabe em 360 px.
 
@@ -298,8 +302,10 @@ de cada uma registrado nas notas das tarefas.
   automatizados para 100% das famílias e de pelo menos um derivado de cada).
 - **SC-006**: Buscar "digital" (pt_BR) ou "fingerprint" (en) no menu de aplicativos encontra o
   app em 100% das sessões testadas (sistema principal e as VMs Fedora e Ubuntu).
-- **SC-007**: A página da loja mostra descrição, capturas e notas de versão em pt_BR e em en,
-  com o texto das capturas no mesmo idioma da página.
+- **SC-007**: A página da loja mostra descrição e notas de versão em pt_BR e em en; as capturas
+  são declaradas nos dois idiomas, com o texto no mesmo idioma da página. Ver as capturas
+  carregadas na loja fica para a Fase 4: as URLs só respondem depois que o repositório for
+  público e a tag `v0.1.0` existir.
 
 ## Assumptions
 

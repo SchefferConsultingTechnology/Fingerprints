@@ -47,8 +47,13 @@ flatpak run $ID
 3. Leitor simulado: `flatpak run --env=FINGERPRINTS_FAKE_READER=no-service $ID` → página
    "serviço não instalado" com o comando do Debian.
 4. Página da loja: `flatpak build-bundle _flatpak/repo fingerprints.flatpak $ID` e abrir
-   `fingerprints.flatpak` no GNOME Software, em pt_BR e en → descrição, 3 capturas no idioma da
-   página, licença, versão 0.1.0 (SC-007).
+   `fingerprints.flatpak` no GNOME Software, em pt_BR e en → descrição, licença, versão 0.1.0 e
+   notas (SC-007). As capturas só carregam depois que o repositório for público (Fase 4).
+5. Sem a permissão do D-Bus:
+   `flatpak override --user --no-system-talk-name=net.reactivated.Fprint $ID && flatpak run $ID`
+   → página "serviço não instalado" (o sandbox esconde o serviço), sem travar; depois `flatpak override --user --reset $ID`.
+6. Lado a lado com a instalação da §2: o menu mostra um só atalho (o de `~/.local`); `flatpak run
+   $ID` abre o Flatpak; os dois funcionam.
 
 ## 4. Comando por distribuição (sem VM)
 

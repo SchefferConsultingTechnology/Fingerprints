@@ -28,3 +28,4 @@ htmlcov/
 .claude/settings.local.json
 po/fingerprints.pot
 specs/*/validacao-manual.log.app
+specs/*/validacao-flatpak.log.app

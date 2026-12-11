@@ -5,11 +5,25 @@
 # (specs/002-gnome-mvp-ui/quickstart.md §3 e §4).
 # Uso: tools/validar-fase2.sh            (todos os passos; recomeça o log)
 #      tools/validar-fase2.sh 9 10      (só os passos dados; acrescenta ao log)
+#      tools/validar-fase2.sh --flatpak [passos]   (o app instalado como Flatpak, Fase 3)
 # Grava o resultado em specs/002-gnome-mvp-ui/validacao-manual.log
+# (com --flatpak: specs/003-packaging-flatpak/validacao-flatpak.log)
 
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-LOG="$ROOT/specs/002-gnome-mvp-ui/validacao-manual.log"
+APP_ID="io.github.SchefferConsultingTechnology.Fingerprints"
+FLATPAK=0
+if [[ "${1:-}" == "--flatpak" ]]; then
+    FLATPAK=1
+    shift
+fi
+if ((FLATPAK)); then
+    LOG="$ROOT/specs/003-packaging-flatpak/validacao-flatpak.log"
+    MODE="Flatpak ($APP_ID)"
+else
+    LOG="$ROOT/specs/002-gnome-mvp-ui/validacao-manual.log"
+    MODE="código-fonte (meson devenv)"
+fi
 APP_PID=""
 ONLY=" $* "
 
@@ -19,13 +33,20 @@ start_app() {
     if [[ -n "$APP_PID" ]] && kill -0 "$APP_PID" 2>/dev/null; then
         return
     fi
-    meson devenv -C "$ROOT/_build" fingerprints >>"$LOG.app" 2>&1 &
+    if ((FLATPAK)); then
+        flatpak run "$APP_ID" >>"$LOG.app" 2>&1 &
+    else
+        meson devenv -C "$ROOT/_build" fingerprints >>"$LOG.app" 2>&1 &
+    fi
     APP_PID=$!
     sleep 2
 }
 
 stop_app() {
     if [[ -n "$APP_PID" ]] && kill -0 "$APP_PID" 2>/dev/null; then
+        if ((FLATPAK)); then
+            flatpak kill "$APP_ID" 2>/dev/null
+        fi
         kill "$APP_PID" 2>/dev/null
         wait "$APP_PID" 2>/dev/null
     fi
@@ -65,10 +86,10 @@ reader_status() {
 if [[ "$ONLY" == "  " ]]; then
     : >"$LOG"
     : >"$LOG.app"
-    echo "Validação manual da Fase 2 — $(date '+%Y-%m-%d %H:%M')" | tee -a "$LOG"
+    echo "Validação manual da Fase 2 — $(date '+%Y-%m-%d %H:%M') — modo: $MODE" | tee -a "$LOG"
 else
     printf '\n' >>"$LOG"
-    echo "Repetição dos passos$ONLY— $(date '+%Y-%m-%d %H:%M') (LANGUAGE=${LANGUAGE:-padrão do sistema})" | tee -a "$LOG"
+    echo "Repetição dos passos$ONLY— $(date '+%Y-%m-%d %H:%M') (LANGUAGE=${LANGUAGE:-padrão do sistema}) — modo: $MODE" | tee -a "$LOG"
 fi
 echo "Leitor: $(lsusb | grep -iE 'synaptics|finger|goodix|elan|validity' | head -1)" | tee -a "$LOG"
 
@@ -82,7 +103,13 @@ reader_status
 read -r -p "  Continuar? [s/n]: " start
 [[ "$start" == "s" ]] || exit 0
 
-meson compile -C "$ROOT/_build" >/dev/null || { echo "Falha no build"; exit 1; }
+if ((FLATPAK)); then
+    flatpak info "$APP_ID" >/dev/null 2>&1 || { echo "Flatpak $APP_ID não instalado"; exit 1; }
+    echo "Permissões do pacote:" | tee -a "$LOG"
+    flatpak info --show-permissions "$APP_ID" 2>&1 | sed 's/^/  /' | tee -a "$LOG"
+else
+    meson compile -C "$ROOT/_build" >/dev/null || { echo "Falha no build"; exit 1; }
+fi
 start_app
 
 step 1 "Abrir o app" \

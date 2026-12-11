@@ -82,6 +82,24 @@ FINGERPRINTS_FAKE_READER=enrolled meson devenv -C _build fingerprints   # leitor
 meson test -C _build                     # testes
 ```
 
+## Instalar como Flatpak (teste local)
+
+O pacote ainda não está no Flathub. Para construir e instalar na sua conta:
+
+```sh
+ID=io.github.SchefferConsultingTechnology.Fingerprints
+flatpak install --user flathub org.gnome.Platform//51 org.gnome.Sdk//51   # uma vez (~1 GB)
+flatpak-builder --user --install --force-clean --repo=_flatpak/repo _flatpak/build $ID.json
+flatpak run $ID
+flatpak run --env=FINGERPRINTS_FAKE_READER=enrolled $ID                 # leitor simulado
+flatpak build-bundle _flatpak/repo fingerprints.flatpak $ID             # arquivo para outra máquina
+```
+
+O `fprintd` continua instalado no sistema, fora do Flatpak. O pacote pede só o necessário para
+mostrar a janela e conversar com o serviço de digitais do sistema
+(`--system-talk-name=net.reactivated.Fprint`): sem acesso a arquivos, rede ou dispositivos. A
+senha, quando o sistema pedir, é digitada na janela do próprio sistema (polkit), nunca no app.
+
 | Cadastro guiado | Lista alternativa |
 |---|---|
 | ![Cadastro concluído](docs/screenshots/cadastro-concluido.png) | ![Lista de dedos](docs/screenshots/lista.png) |

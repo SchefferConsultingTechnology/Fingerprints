@@ -46,24 +46,21 @@ template $EnrollPage: Adw.NavigationPage {
 
           ProgressBar progress_bar {}
 
-          Box {
-            spacing: 12;
+          Adw.Spinner spinner {
+            width-request: 24;
+            height-request: 24;
             halign: center;
+          }
 
-            Adw.Spinner spinner {
-              width-request: 24;
-              height-request: 24;
-            }
+          Label instruction_label {
+            wrap: true;
+            wrap-mode: word_char;
+            justify: center;
 
-            Label instruction_label {
-              wrap: true;
-              justify: center;
-
-              styles [
-                "title-4",
-                "flow-instruction",
-              ]
-            }
+            styles [
+              "title-4",
+              "flow-instruction",
+            ]
           }
 
           Box actions_box {

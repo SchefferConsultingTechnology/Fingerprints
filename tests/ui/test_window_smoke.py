@@ -135,3 +135,33 @@ def test_delete_updates_the_hands(app):
     run_until(lambda: not window.enrolled)
     assert not window.lookup_action("delete-all").get_enabled()
     window.destroy()
+
+
+def test_result_buttons_get_a_real_size(app):
+    """Regression: buttons added to a hidden box were left with a 0-width allocation."""
+    import time
+
+    from gi.repository import Gdk, GLib
+
+    from fingerprints.core.fingers import Finger
+    from fingerprints.core.flows import FlowPhase
+
+    window, _ = make_window(app, enroll_stages=2)
+    window.set_default_size(848, 858)
+    run_until(lambda: window.main_stack.get_visible_child_name() == "hands")
+    window.start_enroll(Finger.LEFT_LITTLE_FINGER)
+    page = window.navigation.get_visible_page()
+    run_until(lambda: page.flow.view.phase is FlowPhase.SUCCEEDED)
+    clock = window.get_frame_clock()
+    # Headless backends only lay out when a frame is requested: keep asking for up to 3 s.
+    # With the defect the box keeps a stale 0-width allocation forever.
+    deadline = time.monotonic() + 3.0
+    while page.actions_box.get_width() == 0 and time.monotonic() < deadline:
+        clock.request_phase(Gdk.FrameClockPhase.LAYOUT | Gdk.FrameClockPhase.PAINT)
+        step_end = time.monotonic() + 0.1
+        while time.monotonic() < step_end:
+            GLib.MainContext.default().iteration(False)
+    assert page.actions_box.get_width() > 0
+    button = page.actions_box.get_first_child()
+    assert button is not None and button.get_width() > 0
+    window.destroy()

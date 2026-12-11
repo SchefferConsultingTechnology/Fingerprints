@@ -54,7 +54,6 @@ def fill_actions(box: Gtk.Box, view: FlowView, on_action) -> Gtk.Button | None:
             first = button
         button.connect("clicked", lambda _b, a=action: on_action(a))
         box.append(button)
-    box.set_visible(first is not None)
     return first
 
 

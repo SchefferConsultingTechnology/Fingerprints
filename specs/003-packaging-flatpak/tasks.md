@@ -152,7 +152,7 @@ Software em pt_BR e en ([quickstart.md §3](quickstart.md#3-flatpak-local), item
 
 **Independent Test**: [quickstart.md §5](quickstart.md#5-vms-gnome-boxes--fedora-workstation-e-ubuntu-lts)
 
-- [ ] T033 [US5] Acrescentar ao `README.md`, na seção Flatpak, como instalar o bundle em outra máquina (`flatpak install --user fingerprints.flatpak`) e o passo prévio do Ubuntu (instalar `flatpak` + `gnome-software-plugin-flatpak` + remoto Flathub)
+- [X] T033 [US5] Acrescentar ao `README.md`, na seção Flatpak, como instalar o bundle em outra máquina (`flatpak install --user fingerprints.flatpak`) e o passo prévio do Ubuntu (instalar `flatpak` + `gnome-software-plugin-flatpak` + remoto Flathub)
 - [ ] T034 [US5] Validar na VM Fedora Workstation (GNOME Boxes) seguindo [quickstart.md §5](quickstart.md#5-vms-gnome-boxes--fedora-workstation-e-ubuntu-lts): remover `fprintd`/`fprintd-pam`, instalar o bundle (cronometrar, SC-004), abrir pelo menu, conferir o comando `dnf`, instalar o serviço, "Procurar de novo", leitor repassado ou simulado — **requer o autor** — e registrar em Notes
 - [ ] T035 [US5] Validar na VM Ubuntu LTS com os mesmos passos (comando `apt`; instalar o suporte a Flatpak antes, fora do tempo) — **requer o autor** — e registrar em Notes
 
@@ -162,8 +162,8 @@ Software em pt_BR e en ([quickstart.md §3](quickstart.md#3-flatpak-local), item
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T036 [P] Atualizar `README.md`: status ("Fase 3, empacotamento"), seção "Instalar a partir do código" (`meson setup _inst --prefix=…` + `meson install`), referência a `FINGERPRINTS_OS_RELEASE` na seção de desenvolvimento
-- [ ] T037 [P] Atualizar `CLAUDE.md` se algum comando ou caminho mudou durante a implementação
+- [X] T036 [P] Atualizar `README.md`: status ("Fase 3, empacotamento"), seção "Instalar a partir do código" (`meson setup _inst --prefix=…` + `meson install`), referência a `FINGERPRINTS_OS_RELEASE` na seção de desenvolvimento
+- [X] T037 [P] Atualizar `CLAUDE.md` se algum comando ou caminho mudou durante a implementação
 - [ ] T038 Regenerar `po/fingerprints.pot` e conferir `po/pt_BR.po` 100% (`python3 -m pytest tests/i18n`); rodar `ruff check . && ruff format --check .`, `python3 -m pytest`, `meson setup _build --wipe && meson test -C _build` e os testes de UI no Broadway; corrigir o que falhar
 - [ ] T039 Rodar o [quickstart.md](quickstart.md) §1–§4 completo e registrar em Notes o que passou e o que ficou para o autor
 - [ ] T040 Commit final da fase em Conventional Commits destacando as permissões do Flatpak (`--share=ipc`, `--socket=wayland`, `--socket=fallback-x11`, `--system-talk-name=net.reactivated.Fprint`) na mensagem

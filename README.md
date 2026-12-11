@@ -6,8 +6,8 @@ App livre para cadastrar, testar e gerenciar digitais no Linux, com visual nativ
 (GTK4 + libadwaita). Ele não substitui a biometria do sistema: usa o mesmo serviço
 [`fprintd`](https://fprint.freedesktop.org/) que o GNOME já usa.
 
-> Status: em desenvolvimento. Interface (Fase 2) concluída; próximo passo é o empacotamento
-> (Fase 3). Ainda não há versão para instalar.
+> Status: em desenvolvimento, Fase 3 (empacotamento). Já instala a partir do código e como
+> Flatpak local; ainda não está no Flathub.
 
 ![Escolha do dedo no desenho das mãos](data/screenshots/pt_BR/hands.png)
 
@@ -20,15 +20,23 @@ App livre para cadastrar, testar e gerenciar digitais no Linux, com visual nativ
 - Apagar um dedo ou todos, com confirmação.
 - Mostrar se o login por digital (PAM) está ativo e como ativá-lo.
 
+| Cadastro guiado | Lista alternativa |
+|---|---|
+| ![Cadastro concluído](data/screenshots/pt_BR/enroll-done.png) | ![Lista de dedos](data/screenshots/pt_BR/list.png) |
+
 ## Requisitos
 
 - Leitor de digital suportado pela libfprint —
   [lista de dispositivos](https://fprint.freedesktop.org/supported-devices.html).
-- `fprintd` instalado no sistema. No Debian/Ubuntu:
+- `fprintd` instalado no sistema. Se faltar, o app mostra o comando da sua distribuição:
 
-  ```sh
-  sudo apt install fprintd libpam-fprintd
-  ```
+  | Distribuição | Comando |
+  |---|---|
+  | Debian, Ubuntu, Mint, Pop!_OS | `sudo apt install fprintd libpam-fprintd` |
+  | Fedora | `sudo dnf install fprintd fprintd-pam` |
+  | Fedora Silverblue, Bazzite (imutáveis) | `rpm-ostree install fprintd fprintd-pam` e reiniciar |
+  | Arch, Manjaro | `sudo pacman -S fprintd` |
+  | openSUSE | `sudo zypper install fprintd fprintd-pam` |
 
 ## Desenvolvimento
 
@@ -79,7 +87,27 @@ meson setup _build                       # uma vez
 meson compile -C _build
 meson devenv -C _build fingerprints      # leitor real
 FINGERPRINTS_FAKE_READER=enrolled meson devenv -C _build fingerprints   # leitor simulado
-meson test -C _build                     # testes
+meson test -C _build                     # testes (inclui validar .desktop e metainfo)
+```
+
+Para ver a página de serviço ausente como em outra distribuição, aponte para um dos exemplos de
+`os-release` (o app lê `/run/host/os-release` antes de `/etc/os-release`, para acertar também dentro
+do Flatpak):
+
+```sh
+FINGERPRINTS_FAKE_READER=no-service FINGERPRINTS_OS_RELEASE=tests/data/os-release/fedora-43-workstation \
+    meson devenv -C _build fingerprints
+```
+
+As capturas de tela em `data/screenshots/` saem de `tools/take-screenshots.py` (instruções no
+cabeçalho do arquivo).
+
+## Instalar a partir do código
+
+```sh
+meson setup _inst --prefix=$HOME/.local
+meson install -C _inst                   # lançador, .desktop, ícones, metainfo e traduções
+ninja -C _inst uninstall                 # para remover
 ```
 
 ## Instalar como Flatpak (teste local)
@@ -95,14 +123,23 @@ flatpak run --env=FINGERPRINTS_FAKE_READER=enrolled $ID                 # leitor
 flatpak build-bundle _flatpak/repo fingerprints.flatpak $ID             # arquivo para outra máquina
 ```
 
+Na outra máquina, instale o arquivo gerado (o runtime do GNOME vem do Flathub):
+
+```sh
+flatpak install --user fingerprints.flatpak
+```
+
+No Ubuntu, o suporte a Flatpak não vem instalado. Antes, uma vez:
+
+```sh
+sudo apt install flatpak gnome-software-plugin-flatpak
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
 O `fprintd` continua instalado no sistema, fora do Flatpak. O pacote pede só o necessário para
 mostrar a janela e conversar com o serviço de digitais do sistema
 (`--system-talk-name=net.reactivated.Fprint`): sem acesso a arquivos, rede ou dispositivos. A
 senha, quando o sistema pedir, é digitada na janela do próprio sistema (polkit), nunca no app.
-
-| Cadastro guiado | Lista alternativa |
-|---|---|
-| ![Cadastro concluído](data/screenshots/pt_BR/enroll-done.png) | ![Lista de dedos](data/screenshots/pt_BR/list.png) |
 
 ## Reportar problemas
 

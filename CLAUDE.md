@@ -33,6 +33,8 @@ outra distro: `FINGERPRINTS_OS_RELEASE=<arquivo>`).
 Testes: `python3 -m pytest` / `meson test -C _build`; lint: `ruff check . && ruff format --check .`.
 Testes de UI (opcionais): `gtk4-broadwayd :7 &` e `GDK_BACKEND=broadway BROADWAY_DISPLAY=:7
 FINGERPRINTS_UI_TESTS=1 python3 -m pytest tests/ui -o addopts=""`.
+Capturas (`data/screenshots/{en,pt_BR}/`, usadas no README e no metainfo): `tools/take-screenshots.py`
+no Broadway; ícones: `tools/gen-app-icon.py`.
 
 ## Fluxo Spec Kit
 

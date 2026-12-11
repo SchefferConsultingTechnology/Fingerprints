@@ -38,7 +38,9 @@ def test_service_missing():
     service, _ = make_service(service_missing=True)
     status = wait_status(service)
     assert status.state is ReaderState.SERVICE_MISSING
-    assert "fprintd" in status.message
+    assert "not installed" in status.message
+    # No distribution-specific command here: it comes from core/distro.py (FR-016).
+    assert "apt" not in status.message
 
 
 def test_stages_are_read_while_claimed_then_released():

@@ -59,8 +59,7 @@ _MESSAGES: dict[tuple, str] = {
         "No fingerprint reader was found. Check that it is connected and that it is supported."
     ),
     (R.SERVICE_MISSING, None, None): N_(
-        "The fingerprint service is not installed. Install the fprintd package (on Debian or "
-        "Ubuntu: sudo apt install fprintd libpam-fprintd)."
+        "The fingerprint service is not installed. Install it and select Search Again."
     ),
     (R.OPERATION_IN_PROGRESS, None, None): N_(
         "Another fingerprint operation is in progress. Wait for it to finish."

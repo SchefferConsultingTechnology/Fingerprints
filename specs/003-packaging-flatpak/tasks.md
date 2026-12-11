@@ -111,18 +111,18 @@ permissões, rodar o roteiro da Fase 2 dentro do Flatpak
 
 ### Tests for User Story 3 (escrever antes da implementação) ⚠️
 
-- [ ] T018 [P] [US3] Criar `tests/unit/test_distro.py` cobrindo todos os casos de [contracts/distro.md](contracts/distro.md) com os arquivos de `tests/data/os-release/`: família esperada por arquivo; `command` exato por família (tabela de [research.md R7](research.md#r7-comandos-por-família)); `UNKNOWN` sem comando; `FEDORA_ATOMIC` com nota de reinício; ordem de leitura (`FINGERPRINTS_OS_RELEASE` → `/run/host/os-release` → `/etc/os-release` → `/usr/lib/os-release`, usando `tmp_path` e o parâmetro `paths`); arquivo ilegível não levanta exceção; toda `note` traduzida em pt_BR (com `fingerprints.core.i18n.setup` apontando para `_build/po`, pulado se não houver build)
+- [X] T018 [P] [US3] Criar `tests/unit/test_distro.py` cobrindo todos os casos de [contracts/distro.md](contracts/distro.md) com os arquivos de `tests/data/os-release/`: família esperada por arquivo; `command` exato por família (tabela de [research.md R7](research.md#r7-comandos-por-família)); `UNKNOWN` sem comando; `FEDORA_ATOMIC` com nota de reinício; ordem de leitura (`FINGERPRINTS_OS_RELEASE` → `/run/host/os-release` → `/etc/os-release` → `/usr/lib/os-release`, usando `tmp_path` e o parâmetro `paths`); arquivo ilegível não levanta exceção; toda `note` traduzida em pt_BR (com `fingerprints.core.i18n.setup` apontando para `_build/po`, pulado se não houver build)
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Criar `src/core/distro.py` conforme [data-model.md](data-model.md) e [contracts/distro.md](contracts/distro.md): `OsRelease` (dataclass frozen), `DistroFamily` (Enum), `InstallGuidance` (dataclass frozen), `parse_os_release`, `read_os_release`, `detect_family`, `install_guidance`, `current_install_guidance`; notas com `N_()`/`_()` de `fingerprints.core.i18n`; até T018 passar
-- [ ] T020 [US3] Em `src/core/messages.py`: mensagem de `R.SERVICE_MISSING` sem comando de distribuição ("The fingerprint service is not installed. Install it and select Search Again.", R8); atualizar testes que citem o texto antigo (`grep -rn "apt install" tests src`)
-- [ ] T021 [US3] Em `data/ui/window.blp` (página `no_service_page`): acrescentar `Label install_note` (wrap, centralizado, `dim-label`) acima do `Box` do comando e dar id `install_box` ao `Box` linked (campo + copiar), para poder escondê-lo; manter `width-chars: 12`/`max-width-chars: 38` do campo
-- [ ] T022 [US3] Em `src/gnome/window.py`: ao mostrar `SERVICE_MISSING`, obter `current_install_guidance()` e preencher `install_note` com `guidance.note`, `install_entry` com `guidance.command` e `install_box.set_visible(guidance.command is not None)`; desabilitar a ação `win.copy-install` quando não houver comando; o toast "Comando copiado" continua
-- [ ] T023 [P] [US3] Em `tools/fingerprints_diag.py`: no estado de serviço ausente, imprimir a nota e o comando da orientação (`current_install_guidance()`) logo após a mensagem
-- [ ] T024 [US3] Acrescentar `src/core/distro.py` ao `po/POTFILES`, regenerar o `.pot` e traduzir as novas mensagens em `po/pt_BR.po`
-- [ ] T025 [P] [US3] Em `tests/ui/test_window_smoke.py`: com `FINGERPRINTS_OS_RELEASE` apontando para `tests/data/os-release/fedora-43-workstation` (via `monkeypatch.setenv`) e o leitor simulado `service_missing=True`, a página mostra o comando `dnf` no campo e o botão de copiar; com `empty`, o `install_box` fica escondido e a nota pede o pacote "fprintd"; com `opensuse-tumbleweed`, `test_main_pages_fit_the_minimum_width` continua passando
-- [ ] T026 [US3] Rodar [quickstart.md §4](quickstart.md#4-comando-por-distribuição-sem-vm) com o leitor simulado para todos os arquivos de exemplo e conferir texto, comando, cópia e 360 px
+- [X] T019 [US3] Criar `src/core/distro.py` conforme [data-model.md](data-model.md) e [contracts/distro.md](contracts/distro.md): `OsRelease` (dataclass frozen), `DistroFamily` (Enum), `InstallGuidance` (dataclass frozen), `parse_os_release`, `read_os_release`, `detect_family`, `install_guidance`, `current_install_guidance`; notas com `N_()`/`_()` de `fingerprints.core.i18n`; até T018 passar
+- [X] T020 [US3] Em `src/core/messages.py`: mensagem de `R.SERVICE_MISSING` sem comando de distribuição ("The fingerprint service is not installed. Install it and select Search Again.", R8); atualizar testes que citem o texto antigo (`grep -rn "apt install" tests src`)
+- [X] T021 [US3] Em `data/ui/window.blp` (página `no_service_page`): acrescentar `Label install_note` (wrap, centralizado, `dim-label`) acima do `Box` do comando e dar id `install_box` ao `Box` linked (campo + copiar), para poder escondê-lo; manter `width-chars: 12`/`max-width-chars: 38` do campo
+- [X] T022 [US3] Em `src/gnome/window.py`: ao mostrar `SERVICE_MISSING`, obter `current_install_guidance()` e preencher `install_note` com `guidance.note`, `install_entry` com `guidance.command` e `install_box.set_visible(guidance.command is not None)`; desabilitar a ação `win.copy-install` quando não houver comando; o toast "Comando copiado" continua
+- [X] T023 [P] [US3] Em `tools/fingerprints_diag.py`: no estado de serviço ausente, imprimir a nota e o comando da orientação (`current_install_guidance()`) logo após a mensagem
+- [X] T024 [US3] Acrescentar `src/core/distro.py` ao `po/POTFILES`, regenerar o `.pot` e traduzir as novas mensagens em `po/pt_BR.po`
+- [X] T025 [P] [US3] Em `tests/ui/test_window_smoke.py`: com `FINGERPRINTS_OS_RELEASE` apontando para `tests/data/os-release/fedora-43-workstation` (via `monkeypatch.setenv`) e o leitor simulado `service_missing=True`, a página mostra o comando `dnf` no campo e o botão de copiar; com `empty`, o `install_box` fica escondido e a nota pede o pacote "fprintd"; com `opensuse-tumbleweed`, `test_main_pages_fit_the_minimum_width` continua passando
+- [X] T026 [US3] Rodar [quickstart.md §4](quickstart.md#4-comando-por-distribuição-sem-vm) com o leitor simulado para todos os arquivos de exemplo e conferir texto, comando, cópia e 360 px
 
 **Checkpoint**: página "serviço não instalado" correta para cada família, fora e dentro do Flatpak
 
@@ -248,3 +248,15 @@ US3 (comando por distribuição) → US4 (página da loja) → US5 (VMs) → Pol
   - Pendente do autor (quickstart §2): busca no menu, ícone no dock e no alternador na sessão real.
   - `merge_file` não refaz o `.desktop` quando só o `.po` muda (build incremental); um build limpo
     sai certo.
+- **US3 (2026-12-11)**
+  - `src/core/distro.py` com leitor próprio de `os-release` (o `shlex` não trata `\$` dentro de aspas
+    duplas como a especificação manda). Derivados imutáveis do Fedora (Bazzite, Bluefin, Aurora)
+    são reconhecidos pela chave `OSTREE_VERSION` e recebem o comando `rpm-ostree` (análise C2);
+    GeckoLinux cobre um derivado do openSUSE (C3). 18 arquivos de exemplo em `tests/data/os-release/`.
+  - Mensagem de serviço ausente sem comando; nota curta da família ("Execute este comando num
+    terminal:"), sem repetir "Procurar de novo", que já está na mensagem.
+  - `tests/service/test_status.py::test_service_missing` atualizado: a mensagem não cita mais
+    `fprintd`/`apt` (FR-016); o nome do pacote vem da orientação.
+  - T026: página conferida em 360 px, pt_BR, para Fedora (`dnf`), Silverblue (`rpm-ostree` + reiniciar)
+    e desconhecida (sem campo nem botão); o teste de largura mínima usa o comando mais longo
+    (openSUSE).

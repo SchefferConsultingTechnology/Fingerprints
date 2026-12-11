@@ -86,7 +86,20 @@ template $FingerprintsWindow: Adw.ApplicationWindow {
                   spacing: 18;
                   halign: center;
 
-                  Box {
+                  Label install_note {
+                    wrap: true;
+                    wrap-mode: word_char;
+                    justify: center;
+                    max-width-chars: 40;
+
+                    styles [
+                      "dim-label",
+                    ]
+                  }
+
+                  Box install_box {
+                    halign: center;
+
                     styles [
                       "linked",
                     ]
@@ -95,7 +108,6 @@ template $FingerprintsWindow: Adw.ApplicationWindow {
                       editable: false;
                       width-chars: 12;
                       max-width-chars: 38;
-                      text: "sudo apt install fprintd libpam-fprintd";
 
                       accessibility {
                         label: _("Installation command");

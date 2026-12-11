@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fingerprints\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 18:56-0300\n"
+"POT-Creation-Date: 2026-12-11 19:17-0300\n"
 "PO-Revision-Date: 2026-11-27 00:00-0300\n"
 "Last-Translator: Fingerprints contributors\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -171,50 +171,49 @@ msgstr ""
 
 #: src/core/messages.py:62
 msgid ""
-"The fingerprint service is not installed. Install the fprintd package (on "
-"Debian or Ubuntu: sudo apt install fprintd libpam-fprintd)."
+"The fingerprint service is not installed. Install it and select Search Again."
 msgstr ""
-"O serviço de digitais não está instalado. Instale o pacote fprintd (no "
-"Debian ou Ubuntu: sudo apt install fprintd libpam-fprintd)."
+"O serviço de digitais não está instalado. Instale-o e clique em Procurar de "
+"novo."
 
-#: src/core/messages.py:66
+#: src/core/messages.py:65
 msgid "Another fingerprint operation is in progress. Wait for it to finish."
 msgstr "Outra operação com o leitor está em andamento. Aguarde ela terminar."
 
-#: src/core/messages.py:69
+#: src/core/messages.py:68
 msgid ""
 "This finger already has a fingerprint. Replacing it deletes the current one "
 "first."
 msgstr ""
 "Esse dedo já tem uma digital. Para substituir, a atual será apagada primeiro."
 
-#: src/core/messages.py:72
+#: src/core/messages.py:71
 msgid "There are no fingerprints to test. Enroll a finger first."
 msgstr "Não há digitais para testar. Cadastre um dedo primeiro."
 
-#: src/core/messages.py:75
+#: src/core/messages.py:74
 msgid ""
 "This finger has no fingerprint yet. Enroll it first or choose another finger."
 msgstr ""
 "Esse dedo ainda não tem digital. Cadastre-o primeiro ou escolha outro dedo."
 
-#: src/core/messages.py:78
+#: src/core/messages.py:77
 msgid "This finger has no fingerprint, so there is nothing to delete."
 msgstr "Esse dedo não tem digital cadastrada, então não há o que apagar."
 
-#: src/core/messages.py:80
+#: src/core/messages.py:79
 msgid "The fingerprint could not be deleted. Try again."
 msgstr "Não foi possível apagar a digital. Tente de novo."
 
-#: src/core/messages.py:81
+#: src/core/messages.py:80
 msgid "All fingerprints were deleted."
 msgstr "Todas as digitais foram apagadas."
 
-#: src/core/messages.py:82
+#: src/core/messages.py:81
 msgid "Fingerprint deleted."
 msgstr "Digital apagada."
 
-#: src/core/messages.py:84
+#: src/core/messages.py:83
 msgid ""
 "No finger was detected for a while, so the reader was released. Try again "
 "when you are ready."
@@ -222,17 +221,32 @@ msgstr ""
 "Nenhum dedo foi detectado por um tempo, então o leitor foi liberado. Tente "
 "de novo quando quiser."
 
-#: src/core/messages.py:87
+#: src/core/messages.py:86
 msgid "Cancelled. You can start again at any time."
 msgstr "Cancelado. Você pode começar de novo quando quiser."
 
-#: src/core/flows.py:82 tools/fingerprints_diag.py:198
+#: src/core/flows.py:82 tools/fingerprints_diag.py:204
 msgid "The system may ask for your password."
 msgstr "O sistema pode pedir sua senha."
 
 #: src/core/flows.py:83
 msgid "Preparing the reader…"
 msgstr "Preparando o leitor…"
+
+#: src/core/distro.py:68
+msgid "Run this command in a terminal:"
+msgstr "Execute este comando num terminal:"
+
+#: src/core/distro.py:70
+msgid "Run this command in a terminal and restart the computer:"
+msgstr "Execute este comando num terminal e reinicie o computador:"
+
+#: src/core/distro.py:72
+msgid ""
+"Install the \"fprintd\" package with the package manager of your "
+"distribution."
+msgstr ""
+"Instale o pacote \"fprintd\" pelo gerenciador de pacotes da sua distribuição."
 
 #: src/gnome/dialogs.py:22 src/gnome/flow_widgets.py:19
 #: data/ui/enroll-page.blp:16 data/ui/verify-page.blp:16
@@ -314,7 +328,7 @@ msgstr "Sem digital"
 msgid "_Enroll"
 msgstr "_Cadastrar"
 
-#: src/gnome/flow_widgets.py:20 data/ui/window.blp:167
+#: src/gnome/flow_widgets.py:20 data/ui/window.blp:179
 msgid "_Try Again"
 msgstr "_Tentar de novo"
 
@@ -403,7 +417,7 @@ msgstr "Testar digital"
 msgid "Test {finger}"
 msgstr "Testar {finger}"
 
-#: src/gnome/window.py:113
+#: src/gnome/window.py:129
 msgid "Command copied"
 msgstr "Comando copiado"
 
@@ -431,50 +445,50 @@ msgstr "Procurando o leitor…"
 msgid "Fingerprint Service Not Installed"
 msgstr "Serviço de digitais não instalado"
 
-#: data/ui/window.blp:101
+#: data/ui/window.blp:113
 msgid "Installation command"
 msgstr "Comando de instalação"
 
-#: data/ui/window.blp:107
+#: data/ui/window.blp:119
 msgid "Copy Command"
 msgstr "Copiar comando"
 
-#: data/ui/window.blp:113 data/ui/window.blp:140 data/ui/window.blp:247
+#: data/ui/window.blp:125 data/ui/window.blp:152 data/ui/window.blp:259
 msgid "_Search Again"
 msgstr "_Procurar de novo"
 
-#: data/ui/window.blp:132
+#: data/ui/window.blp:144
 msgid "No Fingerprint Reader"
 msgstr "Nenhum leitor de digital"
 
-#: data/ui/window.blp:152
+#: data/ui/window.blp:164
 msgid "Supported readers"
 msgstr "Leitores compatíveis"
 
-#: data/ui/window.blp:164
+#: data/ui/window.blp:176
 msgid "Something Went Wrong"
 msgstr "Algo deu errado"
 
-#: data/ui/window.blp:197
+#: data/ui/window.blp:209
 msgid "Choose a Finger"
 msgstr "Escolha um dedo"
 
-#: data/ui/window.blp:206
+#: data/ui/window.blp:218
 msgid ""
 "Click a finger without a fingerprint to enroll it. Fingers with a check mark "
 "already have one."
 msgstr ""
 "Clique num dedo sem digital para cadastrá-lo. Dedos com ✓ já têm digital."
 
-#: data/ui/window.blp:252
+#: data/ui/window.blp:264
 msgid "_Delete All Fingerprints…"
 msgstr "Apagar _todas as digitais…"
 
-#: data/ui/window.blp:259
+#: data/ui/window.blp:271
 msgid "_About Fingerprints"
 msgstr "_Sobre o Fingerprints"
 
-#: data/ui/window.blp:264
+#: data/ui/window.blp:276
 msgid "_Quit"
 msgstr "_Sair"
 
@@ -482,37 +496,37 @@ msgstr "_Sair"
 msgid "Enroll"
 msgstr "Cadastrar"
 
-#: tools/fingerprints_diag.py:89
+#: tools/fingerprints_diag.py:90
 msgid "touch"
 msgstr "encostar"
 
-#: tools/fingerprints_diag.py:90
+#: tools/fingerprints_diag.py:91
 msgid "swipe"
 msgstr "deslizar"
 
-#: tools/fingerprints_diag.py:91
+#: tools/fingerprints_diag.py:92
 msgid "unknown type"
 msgstr "tipo desconhecido"
 
-#: tools/fingerprints_diag.py:118
+#: tools/fingerprints_diag.py:124
 #, python-brace-format
 msgid "Reader: {name} ({type}, {n} touches)"
 msgstr "Leitor: {name} ({type}, {n} toques)"
 
-#: tools/fingerprints_diag.py:124
+#: tools/fingerprints_diag.py:130
 #, python-brace-format
 msgid "Reader: {name} ({type})"
 msgstr "Leitor: {name} ({type})"
 
-#: tools/fingerprints_diag.py:129
+#: tools/fingerprints_diag.py:135
 msgid "Enrolled fingers:"
 msgstr "Dedos cadastrados:"
 
-#: tools/fingerprints_diag.py:134
+#: tools/fingerprints_diag.py:140
 msgid "No enrolled fingers."
 msgstr "Nenhum dedo cadastrado."
 
-#: tools/fingerprints_diag.py:180
+#: tools/fingerprints_diag.py:186
 #, python-brace-format
 msgid "Unknown finger: {id}. Use the 'fingers' command to list them."
 msgstr "Dedo desconhecido: {id}. Use o comando 'fingers' para ver a lista."

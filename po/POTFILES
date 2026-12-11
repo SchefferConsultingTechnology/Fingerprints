@@ -1,6 +1,7 @@
 src/core/fingers.py
 src/core/messages.py
 src/core/flows.py
+src/core/distro.py
 src/gnome/dialogs.py
 src/gnome/enroll_page.py
 src/gnome/fingers_list.py

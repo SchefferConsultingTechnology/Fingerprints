@@ -6,6 +6,7 @@ import time
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from ..core import create_service
+from ..core.distro import current_install_guidance
 from ..core.fingers import Finger
 from ..core.flows import FlowAction
 from ..core.i18n import _
@@ -40,6 +41,8 @@ class FingerprintsWindow(Adw.ApplicationWindow):
     no_service_page = Gtk.Template.Child()
     no_reader_page = Gtk.Template.Child()
     error_page = Gtk.Template.Child()
+    install_note = Gtk.Template.Child()
+    install_box = Gtk.Template.Child()
     install_entry = Gtk.Template.Child()
     hands_mode_stack = Gtk.Template.Child()
     hands_view = Gtk.Template.Child()
@@ -98,6 +101,17 @@ class FingerprintsWindow(Adw.ApplicationWindow):
                 ReaderState.SERVICE_MISSING: self.no_service_page,
             }.get(status.state, self.error_page)
             page.set_description(status.message)
+            if status.state is ReaderState.SERVICE_MISSING:
+                self._show_install_guidance()
+
+    def _show_install_guidance(self) -> None:
+        """The fprintd install command for this system's distribution (core/distro.py)."""
+        guidance = current_install_guidance()
+        self.install_note.set_label(guidance.note)
+        has_command = guidance.command is not None
+        self.install_entry.set_text(guidance.command or "")
+        self.install_box.set_visible(has_command)
+        self._enable("copy-install", has_command)
 
     @property
     def enrolled(self) -> frozenset[Finger]:
@@ -109,6 +123,8 @@ class FingerprintsWindow(Adw.ApplicationWindow):
     # ------------------------------------------------------------ main page
 
     def _copy_install_command(self) -> None:
+        if not self.install_entry.get_text():
+            return
         Gdk.Display.get_default().get_clipboard().set(self.install_entry.get_text())
         self.toast(_("Command copied"))
 

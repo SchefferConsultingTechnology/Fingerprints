@@ -42,6 +42,7 @@ def _register_package() -> None:
 _register_package()
 
 from fingerprints.core import i18n  # noqa: E402
+from fingerprints.core.distro import current_install_guidance  # noqa: E402
 from fingerprints.core.fake import SCENARIOS  # noqa: E402
 from fingerprints.core.fingers import Finger  # noqa: E402
 from fingerprints.core.i18n import _  # noqa: E402
@@ -111,6 +112,11 @@ class Diag:
     def print_status(self, status) -> None:
         if status.state is not ReaderState.AVAILABLE:
             self.say(status.message + self.raw(status.result.value if status.result else None))
+            if status.state is ReaderState.SERVICE_MISSING:
+                guidance = current_install_guidance()
+                self.say(guidance.note)
+                if guidance.command:
+                    self.say(f"  {guidance.command}")
             return
         info = status.info
         if info.enroll_stages:

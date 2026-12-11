@@ -178,16 +178,45 @@ def test_hand_captions_sit_under_their_hands(app, layout, size):
     window.destroy()
 
 
-def test_main_pages_fit_the_minimum_width(app):
-    """Regression: the install command entry made the window need 375 px (minimum is 360)."""
+OS_RELEASE = ROOT / "tests" / "data" / "os-release"
+
+
+def test_main_pages_fit_the_minimum_width(app, monkeypatch):
+    """Regression: the install command entry made the window need 375 px (minimum is 360).
+
+    Checked with the longest install command (openSUSE) on the "service missing" page.
+    """
     from gi.repository import Gtk
 
-    window, _ = make_window(app)
-    run_until(lambda: window.main_stack.get_visible_child_name() == "hands")
+    monkeypatch.setenv("FINGERPRINTS_OS_RELEASE", str(OS_RELEASE / "opensuse-tumbleweed"))
+    window, _ = make_window(app, service_missing=True)
+    run_until(lambda: window.main_stack.get_visible_child_name() == "no-service")
+    assert "zypper" in window.install_entry.get_text()
     for page in window.main_stack.get_pages():
         child = page.get_child()
         minimum = child.measure(Gtk.Orientation.HORIZONTAL, -1)[0]
         assert minimum <= 360, f"{page.get_name()} needs {minimum} px"
+    window.destroy()
+
+
+def test_missing_service_shows_the_command_of_the_distribution(app, monkeypatch):
+    monkeypatch.setenv("FINGERPRINTS_OS_RELEASE", str(OS_RELEASE / "fedora-43-workstation"))
+    window, _ = make_window(app, service_missing=True)
+    run_until(lambda: window.main_stack.get_visible_child_name() == "no-service")
+    assert window.install_entry.get_text() == "sudo dnf install fprintd fprintd-pam"
+    assert window.install_box.get_visible()
+    assert window.install_note.get_label()
+    assert window.lookup_action("copy-install").get_enabled()
+    window.destroy()
+
+
+def test_unknown_distribution_shows_guidance_without_a_command(app, monkeypatch):
+    monkeypatch.setenv("FINGERPRINTS_OS_RELEASE", str(OS_RELEASE / "empty"))
+    window, _ = make_window(app, service_missing=True)
+    run_until(lambda: window.main_stack.get_visible_child_name() == "no-service")
+    assert not window.install_box.get_visible()
+    assert "fprintd" in window.install_note.get_label()
+    assert not window.lookup_action("copy-install").get_enabled()
     window.destroy()
 
 

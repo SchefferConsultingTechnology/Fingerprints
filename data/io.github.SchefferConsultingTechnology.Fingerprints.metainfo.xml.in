@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright 2026 Scheffer Consulting Technology -->
+<component type="desktop-application">
+  <id>io.github.SchefferConsultingTechnology.Fingerprints</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name translate="no">Fingerprints</name>
+  <summary>Set up fingerprint login</summary>
+  <description>
+    <p>
+      Enroll, test and manage the fingerprints you use to log in. Choose a finger on a drawing of
+      your hands, follow each touch on the reader with clear guidance, and check right away that
+      the fingerprint is recognized.
+    </p>
+    <ul>
+      <li>See which fingers already have a fingerprint</li>
+      <li>Guided enrollment with progress for every touch</li>
+      <li>Test a fingerprint after enrolling it</li>
+      <li>Enroll a finger again or delete one or all fingerprints</li>
+      <li>Usable with the keyboard and screen readers, with a list of fingers as an alternative to the drawing</li>
+    </ul>
+    <p>
+      Fingerprints uses the fprintd service of your system, the same one GNOME uses, so fprintd must
+      be installed. If it is missing, the app shows the command for your distribution. It does not
+      replace the fingerprint support of the system, never asks for your password (the system does),
+      and does not use the network or collect any data.
+    </p>
+  </description>
+
+  <developer id="io.github.schefferconsultingtechnology">
+    <name translate="no">Scheffer Consulting Technology</name>
+  </developer>
+
+  <launchable type="desktop-id">io.github.SchefferConsultingTechnology.Fingerprints.desktop</launchable>
+  <translation type="gettext">fingerprints</translation>
+
+  <url type="homepage">https://github.com/SchefferConsultingTechnology/Fingerprints</url>
+  <url type="bugtracker">https://github.com/SchefferConsultingTechnology/Fingerprints/issues</url>
+  <url type="vcs-browser">https://github.com/SchefferConsultingTechnology/Fingerprints</url>
+
+  <categories>
+    <category>Settings</category>
+    <category>HardwareSettings</category>
+  </categories>
+
+  <keywords>
+    <keyword>fingerprint</keyword>
+    <keyword>biometrics</keyword>
+    <keyword>login</keyword>
+    <keyword translate="no">fprint</keyword>
+  </keywords>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Choose a finger on the drawing of your hands</caption>
+      <image>https://raw.githubusercontent.com/SchefferConsultingTechnology/Fingerprints/v0.1.0/data/screenshots/en/hands.png</image>
+      <image xml:lang="pt-BR">https://raw.githubusercontent.com/SchefferConsultingTechnology/Fingerprints/v0.1.0/data/screenshots/pt_BR/hands.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Guided enrollment, touch by touch</caption>
+      <image>https://raw.githubusercontent.com/SchefferConsultingTechnology/Fingerprints/v0.1.0/data/screenshots/en/enroll-done.png</image>
+      <image xml:lang="pt-BR">https://raw.githubusercontent.com/SchefferConsultingTechnology/Fingerprints/v0.1.0/data/screenshots/pt_BR/enroll-done.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>All fingers as a list, for the keyboard and screen readers</caption>
+      <image>https://raw.githubusercontent.com/SchefferConsultingTechnology/Fingerprints/v0.1.0/data/screenshots/en/list.png</image>
+      <image xml:lang="pt-BR">https://raw.githubusercontent.com/SchefferConsultingTechnology/Fingerprints/v0.1.0/data/screenshots/pt_BR/list.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-11">
+      <description>
+        <p>First version.</p>
+        <ul>
+          <li>Enroll, test and delete fingerprints with guidance for every touch</li>
+          <li>Drawing of both hands, with a list as an alternative</li>
+          <li>Installation command of the fingerprint service for each distribution</li>
+          <li>English and Brazilian Portuguese</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#99c1f1</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+</component>

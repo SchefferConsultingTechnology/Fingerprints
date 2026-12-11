@@ -16,3 +16,4 @@ data/ui/verify-page.blp
 data/ui/fingers-list.blp
 tools/fingerprints_diag.py
 data/io.github.SchefferConsultingTechnology.Fingerprints.desktop.in
+data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in

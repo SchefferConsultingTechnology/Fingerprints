@@ -9,7 +9,7 @@ App livre para cadastrar, testar e gerenciar digitais no Linux, com visual nativ
 > Status: em desenvolvimento. Interface (Fase 2) concluída; próximo passo é o empacotamento
 > (Fase 3). Ainda não há versão para instalar.
 
-![Escolha do dedo no desenho das mãos](docs/screenshots/maos.png)
+![Escolha do dedo no desenho das mãos](data/screenshots/pt_BR/hands.png)
 
 ## O que o app vai fazer (MVP)
 
@@ -102,7 +102,7 @@ senha, quando o sistema pedir, é digitada na janela do próprio sistema (polkit
 
 | Cadastro guiado | Lista alternativa |
 |---|---|
-| ![Cadastro concluído](docs/screenshots/cadastro-concluido.png) | ![Lista de dedos](docs/screenshots/lista.png) |
+| ![Cadastro concluído](data/screenshots/pt_BR/enroll-done.png) | ![Lista de dedos](data/screenshots/pt_BR/list.png) |
 
 ## Reportar problemas
 

@@ -17,6 +17,25 @@ if desktop_file_validate.found()
   test('validate-desktop', desktop_file_validate, args: [desktop_file])
 endif
 
+metainfo_file = i18n.merge_file(
+  input: application_id + '.metainfo.xml.in',
+  output: application_id + '.metainfo.xml',
+  type: 'xml',
+  po_dir: '../po',
+  install: true,
+  install_dir: get_option('datadir') / 'metainfo',
+)
+if appstreamcli.found()
+  # --no-net: the screenshot URLs only resolve once the repository is public (phase 4).
+  # Not --pedantic: it flags the upper-case letters of the app ID, which follows the GitHub
+  # organization name and is accepted by Flathub.
+  test(
+    'validate-appstream',
+    appstreamcli,
+    args: ['validate', '--no-net', '--explain', metainfo_file],
+  )
+endif
+
 install_subdir(
   'icons/hicolor',
   install_dir: get_option('datadir') / 'icons',

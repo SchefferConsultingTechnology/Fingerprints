@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fingerprints\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 19:17-0300\n"
+"POT-Creation-Date: 2026-12-11 19:24-0300\n"
 "PO-Revision-Date: 2026-11-27 00:00-0300\n"
 "Last-Translator: Fingerprints contributors\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -401,6 +401,7 @@ msgstr "Fingerprints"
 
 #: src/gnome/main.py:63
 #: data/io.github.SchefferConsultingTechnology.Fingerprints.desktop.in:5
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:10
 msgid "Set up fingerprint login"
 msgstr "Configure o login por digital"
 
@@ -539,3 +540,95 @@ msgstr "Configuração de digitais"
 #: data/io.github.SchefferConsultingTechnology.Fingerprints.desktop.in:7
 msgid "fingerprint;biometrics;login;fprint;fingers;"
 msgstr "digital;impressão digital;biometria;login;dedos;fingerprint;fprint;"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:12
+msgid ""
+"Enroll, test and manage the fingerprints you use to log in. Choose a finger "
+"on a drawing of your hands, follow each touch on the reader with clear "
+"guidance, and check right away that the fingerprint is recognized."
+msgstr ""
+"Cadastre, teste e gerencie as digitais que você usa para entrar no sistema. "
+"Escolha um dedo num desenho das suas mãos, acompanhe cada toque no leitor "
+"com orientações claras e confira na hora se a digital é reconhecida."
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:18
+msgid "See which fingers already have a fingerprint"
+msgstr "Veja quais dedos já têm digital cadastrada"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:19
+msgid "Guided enrollment with progress for every touch"
+msgstr "Cadastro guiado, com o progresso de cada toque"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:20
+msgid "Test a fingerprint after enrolling it"
+msgstr "Teste uma digital logo depois de cadastrá-la"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:21
+msgid "Enroll a finger again or delete one or all fingerprints"
+msgstr "Cadastre um dedo de novo ou apague uma ou todas as digitais"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:22
+msgid ""
+"Usable with the keyboard and screen readers, with a list of fingers as an "
+"alternative to the drawing"
+msgstr ""
+"Funciona com teclado e leitores de tela, com uma lista de dedos como "
+"alternativa ao desenho"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:24
+msgid ""
+"Fingerprints uses the fprintd service of your system, the same one GNOME "
+"uses, so fprintd must be installed. If it is missing, the app shows the "
+"command for your distribution. It does not replace the fingerprint support "
+"of the system, never asks for your password (the system does), and does not "
+"use the network or collect any data."
+msgstr ""
+"O Fingerprints usa o serviço fprintd do seu sistema, o mesmo que o GNOME "
+"usa, por isso o fprintd precisa estar instalado. Se ele faltar, o app mostra "
+"o comando para a sua distribuição. Ele não substitui o suporte a digitais do "
+"sistema, nunca pede a sua senha (quem pede é o sistema) e não usa a rede nem "
+"coleta dados."
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:49
+msgid "fingerprint"
+msgstr "digital"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:50
+msgid "biometrics"
+msgstr "biometria"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:51
+msgid "login"
+msgstr "login"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:57
+msgid "Choose a finger on the drawing of your hands"
+msgstr "Escolha um dedo no desenho das suas mãos"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:62
+msgid "Guided enrollment, touch by touch"
+msgstr "Cadastro guiado, toque a toque"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:67
+msgid "All fingers as a list, for the keyboard and screen readers"
+msgstr "Todos os dedos numa lista, para teclado e leitores de tela"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:76
+msgid "First version."
+msgstr "Primeira versão."
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:78
+msgid "Enroll, test and delete fingerprints with guidance for every touch"
+msgstr "Cadastre, teste e apague digitais com orientação a cada toque"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:79
+msgid "Drawing of both hands, with a list as an alternative"
+msgstr "Desenho das duas mãos, com uma lista como alternativa"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:80
+msgid "Installation command of the fingerprint service for each distribution"
+msgstr "Comando de instalação do serviço de digitais para cada distribuição"
+
+#: data/io.github.SchefferConsultingTechnology.Fingerprints.metainfo.xml.in:81
+msgid "English and Brazilian Portuguese"
+msgstr "Inglês e português do Brasil"

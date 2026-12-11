@@ -22,14 +22,16 @@ Validação: `desktop-file-validate` sem erros nem avisos (teste Meson).
 
 Obrigatório (FR-006): `id`, `metadata_license` (CC0-1.0), `project_license`
 (GPL-3.0-or-later), `name`, `summary`, `description` (o que faz; precisa do `fprintd` no sistema;
-não substitui a biometria do sistema; sem rede nem coleta de dados), `developer id="io.github.SchefferConsultingTechnology"` com `name`
+não substitui a biometria do sistema; sem rede nem coleta de dados), `developer id="io.github.schefferconsultingtechnology"` (só minúsculas, regra do AppStream) com `name`
 "Scheffer Consulting Technology", `launchable type="desktop-id"`, `url` (`homepage`, `bugtracker`,
 `vcs-browser`), 3 `screenshot` (mãos, cadastro concluído, lista) com `caption` e imagens en +
 `xml:lang="pt-BR"`, `releases` com 0.1.0 e notas, `content_rating type="oars-1.1"` vazio (tudo
 "none"), `requires`/`supports` de exibição (`display_length` ≥ 360, `control` keyboard/pointing/
 touch), `translation type="gettext"` fingerprints.
 
-Validação: `appstreamcli validate --no-net --pedantic` sem erros nem avisos (teste Meson).
+Validação: `appstreamcli validate --no-net` sem erros nem avisos (teste Meson). Sem `--pedantic`:
+ele aponta as maiúsculas do ID do app, que segue o nome da organização no GitHub e é aceito pelo
+Flathub.
 
 ## Ícones
 

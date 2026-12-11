@@ -22,11 +22,17 @@ Repositório: github.com/SchefferConsultingTechnology/Fingerprints.
 
 ## Feature ativa
 
-`002-gnome-mvp-ui` — interface GNOME (`src/gnome`, `data/`), plano em
-`specs/002-gnome-mvp-ui/plan.md`. Lógica de tela sem GTK em `src/core/flows.py` e
-`src/core/handart.py`. Build: `meson setup _build && meson compile -C _build`;
-rodar: `meson devenv -C _build fingerprints` (simulado: `FINGERPRINTS_FAKE_READER=empty`).
+`003-packaging-flatpak` — empacotamento: `.desktop`/metainfo/ícones em `data/`, manifesto
+Flatpak `io.github.SchefferConsultingTechnology.Fingerprints.json` (runtime GNOME 51, permissões
+só de janela + `--system-talk-name=net.reactivated.Fprint`), e `src/core/distro.py` (comando de
+instalação do `fprintd` pela distribuição, lendo `/run/host/os-release` primeiro). Plano em
+`specs/003-packaging-flatpak/plan.md`.
+Build: `meson setup _build && meson compile -C _build`;
+rodar: `meson devenv -C _build fingerprints` (simulado: `FINGERPRINTS_FAKE_READER=empty`;
+outra distro: `FINGERPRINTS_OS_RELEASE=<arquivo>`).
 Testes: `python3 -m pytest` / `meson test -C _build`; lint: `ruff check . && ruff format --check .`.
+Testes de UI (opcionais): `gtk4-broadwayd :7 &` e `GDK_BACKEND=broadway BROADWAY_DISPLAY=:7
+FINGERPRINTS_UI_TESTS=1 python3 -m pytest tests/ui -o addopts=""`.
 
 ## Fluxo Spec Kit
 

@@ -151,7 +151,12 @@ US3 teste, US4 gerenciar, US5 teclado/leitor de tela).
 - [X] T037 [P] Regenerar o `.pot` (`meson compile -C _build fingerprints-pot` ou `xgettext` com POTFILES) e completar po/pt_BR.po até 100% (`tests/i18n/test_translations.py` cobre os `.blp` e `src/gnome`)
 - [X] T038 [P] Atualizar README.md: seção "Rodar o app a partir do código" (`meson setup`, `meson compile`, `meson devenv … fingerprints`, `FINGERPRINTS_FAKE_READER`) e captura de tela tirada com o leitor simulado em `docs/screenshots/`
 - [X] T039 Rodar `ruff check . && ruff format --check .`, `python3 -m pytest`, `meson test -C _build` e o quickstart §2 (todos os cenários simulados, tema escuro, outra cor de destaque, 360 px, reduzir animação, `LANGUAGE=en`); corrigir o que falhar
-- [ ] T040 Validar no leitor real (quickstart §3, passos 1–7) e com teclado/Orca (§4) — **requer o autor** — e registrar em Notes
+- [X] T040 Validar no leitor real (quickstart §3, passos 1–7) e com teclado/Orca (§4) — **requer o autor** — e registrar em Notes (leitor real ok; Orca adiado para T042)
+- [X] T041 Legenda "Mão esquerda" / "Mão direita" sob cada mão em src/gnome/hands_view.py (sugestão da validação T040), com teste em tests/ui/test_window_smoke.py e captura `docs/screenshots/maos.png` atualizada
+
+## Adiado
+
+- [ ] T042 Validar com o Orca em português (quickstart §4; `tools/validar-fase2.sh 10`) — **requer o autor**: mudar o idioma do sistema para pt_BR antes (Configurações → Sistema → Região e idioma) e ajustar a voz do Orca para Português (Brasil)
 
 ---
 
@@ -214,3 +219,21 @@ US3 (testar) → US4 (gerenciar) → US5 (acessibilidade/estreito) → Polish e 
   - sem `dependency()` do GTK no Meson: app Python usa só as typelibs em tempo de execução;
   - lançador marcado executável no build (`meson devenv`).
 - Pendente: **T040** — validação no Synaptics e com Orca, pelo autor.
+
+### Validação manual (T040) — 2026-12-11
+
+Roteiro `tools/validar-fase2.sh`, log em `validacao-manual.log`, leitor Synaptics 06cb:00f0.
+
+- Passos 1–8 e 11 conforme o esperado. A sessão do autor está em inglês (`LANG=en_US.UTF-8`),
+  então o app apareceu em inglês, que é o comportamento correto (segue o idioma do sistema). O
+  pt_BR está coberto por `tests/i18n` e pelas capturas.
+- Passo 9 registrado como "n" por dúvida no texto do roteiro: o app fechou por completo, o leitor
+  respondeu logo em seguida e o cadastro interrompido não foi gravado, ou seja, o comportamento
+  esperado. O texto do passo foi reescrito.
+- Passo 10 (Orca) não avaliado: com a sessão em inglês, a fala em inglês não foi compreendida.
+  Adiado para **T042**, com o sistema em pt_BR.
+- Sugestão do autor no passo 1: legenda para cada mão. Feito em **T041**.
+- O log do app mostrou a página "serviço não instalado" pedindo 375 px (mínimo da janela: 360).
+  Corrigido (`width-chars` do campo do comando) e coberto por teste. Os avisos de largura dos
+  diálogos de confirmação vêm do `AdwAlertDialog` (ele mede o título grande antes de trocar para
+  o compacto) e não afetam o uso.

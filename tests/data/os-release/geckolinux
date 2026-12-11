@@ -1,0 +1,4 @@
+NAME="GeckoLinux"
+ID="geckolinux"
+ID_LIKE="suse opensuse"
+PRETTY_NAME="GeckoLinux Rolling"

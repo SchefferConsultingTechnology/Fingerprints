@@ -1,0 +1,5 @@
+NAME="GNOME"
+VERSION="51"
+ID=org.gnome.Platform
+VERSION_ID="51"
+PRETTY_NAME="GNOME 51 (Flatpak runtime)"

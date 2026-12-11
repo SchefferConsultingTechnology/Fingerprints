@@ -1,0 +1,8 @@
+# comentário
+ID='debian'
+ID_LIKE="ubuntu  debian"
+not a valid line
+=sem chave
+VARIANT_ID=""
+PRETTY_NAME="Quoting \"test\" \$ok"
+  # comentário com espaço

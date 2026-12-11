@@ -5,6 +5,8 @@ build/
 .flatpak-builder/
 repo/
 *.flatpak
+_flatpak/
+_inst/
 
 # Python
 __pycache__/

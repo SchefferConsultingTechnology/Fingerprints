@@ -1,0 +1,9 @@
+NAME="Bazzite"
+VERSION="43.20261201.0 (Kinoite)"
+ID=bazzite
+ID_LIKE="fedora"
+VERSION_ID=43
+PRETTY_NAME="Bazzite 43 (FROM Fedora Kinoite)"
+VARIANT="Kinoite"
+VARIANT_ID=bazzite-gnome
+OSTREE_VERSION='43.20261201.0'

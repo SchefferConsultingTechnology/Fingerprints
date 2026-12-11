@@ -23,3 +23,9 @@
 .hands-view {
   min-height: 160px;
 }
+
+/* "Left Hand" / "Right Hand" under each drawn hand. */
+.hand-caption {
+  font-weight: bold;
+  color: alpha(currentColor, 0.7);
+}

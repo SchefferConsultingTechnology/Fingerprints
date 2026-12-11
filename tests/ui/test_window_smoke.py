@@ -137,6 +137,47 @@ def test_delete_updates_the_hands(app):
     window.destroy()
 
 
+@pytest.mark.parametrize(
+    ("layout", "size"),
+    [("side-by-side", (848, 700)), ("stacked", (360, 900)), ("left-only", (848, 700))],
+)
+def test_hand_captions_sit_under_their_hands(app, layout, size):
+    from fingerprints.core.fingers import Hand
+    from fingerprints.gnome.hands_view import HandsLayout
+
+    window, _ = make_window(app)
+    window.set_default_size(*size)
+    run_until(lambda: window.main_stack.get_visible_child_name() == "hands")
+    view = window.hands_view
+    view.set_layout(HandsLayout(layout))
+    run_until(
+        lambda: (
+            view.geometry is not None
+            and set(view.geometry.captions) == ({Hand.LEFT} if layout == "left-only" else set(Hand))
+            and view.captions[Hand.LEFT].get_width() > 0
+        )
+    )
+    shown = {hand for hand, label in view.captions.items() if label.get_child_visible()}
+    assert shown == ({Hand.LEFT} if layout == "left-only" else {Hand.LEFT, Hand.RIGHT})
+    for hand in shown:
+        label = view.captions[hand]
+        bounds = label.compute_bounds(view)[1]
+        assert label.get_width() > 0 and label.get_height() > 0
+        assert bounds.get_x() >= 0 and bounds.get_x() + bounds.get_width() <= view.get_width()
+        assert bounds.get_y() + bounds.get_height() <= view.get_height()
+        # Below the fingertips of its own hand.
+        tip = next(b for f, b in view.buttons.items() if f.hand is hand).tip_rectangle()
+        assert bounds.get_y() > tip.y
+    if layout != "left-only":
+        left = view.captions[Hand.LEFT].compute_bounds(view)[1]
+        right = view.captions[Hand.RIGHT].compute_bounds(view)[1]
+        if layout == "side-by-side":
+            assert left.get_x() < right.get_x()
+        else:
+            assert left.get_y() < right.get_y()
+    window.destroy()
+
+
 def test_main_pages_fit_the_minimum_width(app):
     """Regression: the install command entry made the window need 375 px (minimum is 360)."""
     from gi.repository import Gtk

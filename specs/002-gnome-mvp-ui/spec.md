@@ -187,7 +187,8 @@ GNOME Circle; não bloqueia os fluxos principais para a maioria das pessoas.
 **Desenho das mãos**
 
 - **FR-004**: O app DEVE mostrar as duas mãos vistas pela palma (mão esquerda à esquerda), com os
-  dez dedos selecionáveis individualmente.
+  dez dedos selecionáveis individualmente, e uma legenda sob cada mão ("Mão esquerda" /
+  "Mão direita") em todos os layouts (lado a lado, empilhadas, uma só mão).
 - **FR-005**: Cada dedo DEVE indicar visualmente se está livre ou cadastrado, de forma
   distinguível também sem depender só de cor. Todos os dedos ficam sempre esticados e
   clicáveis: o dedo livre tem a ponta lisa; o dedo cadastrado mostra a **digital desenhada na

@@ -20,6 +20,7 @@ from . import RESOURCE_PREFIX
 
 HANDS_RESOURCE = f"{RESOURCE_PREFIX}/hands/hands.svg"
 PULSE_MS = 320
+CAPTION_GAP = 6
 
 
 class FingerVisual(Enum):
@@ -87,24 +88,34 @@ class Palette:
 class Geometry:
     """Maps artwork coordinates to widget coordinates for each visible hand."""
 
-    def __init__(self, art: HandArt, layout: HandsLayout, width: float, height: float):
+    def __init__(
+        self, art: HandArt, layout: HandsLayout, width: float, height: float, caption: float = 0
+    ):
+        """``caption`` is the height kept free below each row of hands for its caption."""
         vx, vy, vw, vh = art.viewbox
         half = vw / 2
         left_src = (vx, vy, half, vh)
         right_src = (vx + half, vy, half, vh)
         self.transforms: dict[Hand, tuple[float, float, float]] = {}
         if layout is HandsLayout.SIDE_BY_SIDE:
-            t = self._fit((vx, vy, vw, vh), (0, 0, width, height))
+            t = self._fit((vx, vy, vw, vh), (0, 0, width, height - caption))
             self.transforms = {Hand.LEFT: t, Hand.RIGHT: t}
         elif layout is HandsLayout.STACKED:
+            row = height / 2
             self.transforms = {
-                Hand.LEFT: self._fit(left_src, (0, 0, width, height / 2)),
-                Hand.RIGHT: self._fit(right_src, (0, height / 2, width, height / 2)),
+                Hand.LEFT: self._fit(left_src, (0, 0, width, row - caption)),
+                Hand.RIGHT: self._fit(right_src, (0, row, width, row - caption)),
             }
         elif layout is HandsLayout.LEFT_ONLY:
-            self.transforms = {Hand.LEFT: self._fit(left_src, (0, 0, width, height))}
+            self.transforms = {Hand.LEFT: self._fit(left_src, (0, 0, width, height - caption))}
         else:
-            self.transforms = {Hand.RIGHT: self._fit(right_src, (0, 0, width, height))}
+            self.transforms = {Hand.RIGHT: self._fit(right_src, (0, 0, width, height - caption))}
+        # Caption anchor of each hand: centred under its palm, below the drawing.
+        self.captions: dict[Hand, tuple[float, float]] = {}
+        for hand, (scale, ox, oy) in self.transforms.items():
+            palm = gsk_path(art.palms[hand]).get_bounds()[1]
+            centre = palm.get_x() + palm.get_width() / 2
+            self.captions[hand] = (ox + centre * scale, oy + (vy + vh) * scale)
 
     @staticmethod
     def _fit(src, dst) -> tuple[float, float, float]:
@@ -127,6 +138,11 @@ class Geometry:
         if layout is HandsLayout.STACKED:
             return 2 * vh / (vw / 2)
         return vh / (vw / 2)
+
+    @staticmethod
+    def rows(layout: HandsLayout) -> int:
+        """Rows of hands (each row has its own caption strip)."""
+        return 2 if layout is HandsLayout.STACKED else 1
 
 
 def _apply(snapshot: Gtk.Snapshot, transform) -> None:
@@ -385,6 +401,12 @@ class HandsView(Gtk.Widget):
             button.set_parent(self)
             button.connect("activated", self._on_finger_activated)
             self.buttons[finger] = button
+        # Captions are drawn under each hand, so "left" and "right" never need guessing.
+        self.captions: dict[Hand, Gtk.Label] = {}
+        for hand, text in ((Hand.LEFT, _("Left Hand")), (Hand.RIGHT, _("Right Hand"))):
+            caption = Gtk.Label(label=text, css_classes=["hand-caption"])
+            caption.set_parent(self)
+            self.captions[hand] = caption
         manager = Adw.StyleManager.get_default()
         self._style_handlers = [
             manager.connect("notify::dark", self._on_style_changed),
@@ -449,20 +471,39 @@ class HandsView(Gtk.Widget):
     def do_get_request_mode(self) -> Gtk.SizeRequestMode:
         return Gtk.SizeRequestMode.HEIGHT_FOR_WIDTH
 
+    def _caption_height(self) -> int:
+        """Height of one caption strip: the tallest caption plus the gap above it."""
+        tallest = max(c.measure(Gtk.Orientation.VERTICAL, -1)[1] for c in self.captions.values())
+        return tallest + CAPTION_GAP
+
     def do_measure(self, orientation: Gtk.Orientation, for_size: int):
         aspect = Geometry.aspect(hand_art(), self._layout)
         if orientation == Gtk.Orientation.HORIZONTAL:
             minimum = 160 if self._layout is HandsLayout.STACKED else 280
             return minimum, 720, -1, -1
         width = for_size if for_size > 0 else 720
-        height = int(width * aspect)
-        return min(height, 160), height, -1, -1
+        captions = self._caption_height() * Geometry.rows(self._layout)
+        height = int(width * aspect) + captions
+        return min(height, 160 + captions), height, -1, -1
 
     def do_size_allocate(self, width: int, height: int, baseline: int) -> None:
-        self.geometry = Geometry(hand_art(), self._layout, width, height)
+        caption_height = self._caption_height()
+        self.geometry = Geometry(hand_art(), self._layout, width, height, caption_height)
         for finger, button in self.buttons.items():
             button.set_child_visible(self.geometry.get(finger.hand) is not None)
             button.allocate(width, height, baseline, None)
+        for hand, caption in self.captions.items():
+            anchor = self.geometry.captions.get(hand)
+            caption.set_child_visible(anchor is not None)
+            if anchor is None:
+                continue
+            x, y = anchor
+            cap_width = min(caption.measure(Gtk.Orientation.HORIZONTAL, -1)[1], width)
+            left = max(0, min(round(x - cap_width / 2), width - cap_width))
+            box = Gdk.Rectangle()
+            box.x, box.y = left, round(y + CAPTION_GAP)
+            box.width, box.height = cap_width, caption_height - CAPTION_GAP
+            caption.size_allocate(box, -1)
 
     def do_snapshot(self, snapshot: Gtk.Snapshot) -> None:
         if self.geometry is None:
@@ -482,6 +523,8 @@ class HandsView(Gtk.Widget):
             snapshot.append_fill(path, Gsk.FillRule.WINDING, colors.fill)
             snapshot.append_stroke(path, Gsk.Stroke.new(2.1 / transform[0]), colors.stroke)
             snapshot.restore()
+        for caption in self.captions.values():
+            self.snapshot_child(caption, snapshot)
 
     def do_dispose(self) -> None:
         manager = Adw.StyleManager.get_default()
@@ -491,4 +534,7 @@ class HandsView(Gtk.Widget):
         for button in self.buttons.values():
             button.unparent()
         self.buttons = {}
+        for caption in self.captions.values():
+            caption.unparent()
+        self.captions = {}
         Gtk.Widget.do_dispose(self)

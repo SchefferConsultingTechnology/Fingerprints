@@ -195,7 +195,7 @@ de cada uma registrado nas notas das tarefas.
 - **Versões instaladas lado a lado** (a partir do código e Flatpak) → ambas funcionam; não é
   exigido esconder uma da outra. Como têm o mesmo ID, o menu mostra um só atalho (o de
   `~/.local/share` tem precedência); `flatpak run <ID>` abre o Flatpak de qualquer jeito.
-- **Permissão do D-Bus retirada pelo usuário** (`flatpak override --no-system-talk-name=…`) →
+- **Permissão do D-Bus retirada pelo usuário** (`flatpak override --system-no-talk-name=…`) →
   o app não trava: o sandbox esconde o serviço (erro `ServiceUnknown`), então aparece a página
   "serviço não instalado", a mesma de quando o `fprintd` falta; não é exigido distinguir os casos.
 - **Janela estreita na página "serviço não instalado" com comandos longos** (ex.: openSUSE,

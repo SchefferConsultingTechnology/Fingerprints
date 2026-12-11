@@ -92,8 +92,8 @@ instalar em `~/.local`, buscar "digital"/"fingerprint", abrir, conferir o dock, 
 permissões, rodar o roteiro da Fase 2 dentro do Flatpak
 
 - [X] T012 [US2] Criar `<ID>.json` na raiz exatamente como em [contracts/packaging.md](contracts/packaging.md) (runtime/sdk 51, `command: fingerprints`, quatro `finish-args`, módulo `blueprint-compiler` tag `v0.16.0` com `cleanup: ["*"]`, módulo `fingerprints` com fonte `dir` `.`)
-- [ ] T013 [US2] Construir e instalar: `flatpak-builder --user --install --force-clean --repo=_flatpak/repo _flatpak/build <ID>.json` (requer `org.gnome.Platform//51` e `org.gnome.Sdk//51`, ver [quickstart.md §0](quickstart.md#0-pré-requisitos-uma-vez)); corrigir o que falhar no build (Meson dentro do sandbox, caminhos do lançador, GResource, traduções); `flatpak info --show-permissions <ID>` deve listar só as quatro permissões (SC-002); com `flatpak override --user --no-system-talk-name=net.reactivated.Fprint <ID>` o app mostra a página "serviço não instalado" sem travar (depois `--reset`)
-- [ ] T014 [US2] Conferir que o leitor simulado funciona no Flatpak: `flatpak run --env=FINGERPRINTS_FAKE_READER=enrolled <ID>` e `…=no-service`; conferir também a §3.6 do quickstart (instalação do código e Flatpak lado a lado); ajustar `src/fingerprints.in` se o lançador instalado não achar recursos ou traduções em `/app`
+- [X] T013 [US2] Construir e instalar: `flatpak-builder --user --install --force-clean --repo=_flatpak/repo _flatpak/build <ID>.json` (requer `org.gnome.Platform//51` e `org.gnome.Sdk//51`, ver [quickstart.md §0](quickstart.md#0-pré-requisitos-uma-vez)); corrigir o que falhar no build (Meson dentro do sandbox, caminhos do lançador, GResource, traduções); `flatpak info --show-permissions <ID>` deve listar só as quatro permissões (SC-002); com `flatpak override --user --system-no-talk-name=net.reactivated.Fprint <ID>` o app mostra a página "serviço não instalado" sem travar (depois `--reset`)
+- [X] T014 [US2] Conferir que o leitor simulado funciona no Flatpak: `flatpak run --env=FINGERPRINTS_FAKE_READER=enrolled <ID>` e `…=no-service`; conferir também a §3.6 do quickstart (instalação do código e Flatpak lado a lado); ajustar `src/fingerprints.in` se o lançador instalado não achar recursos ou traduções em `/app`
 - [X] T015 [US2] Em `tools/validar-fase2.sh`: opção `--flatpak` (antes dos números de passo) que troca `meson devenv -C "$ROOT/_build" fingerprints` por `flatpak run <ID>`, não roda `meson compile`, grava em `specs/003-packaging-flatpak/validacao-flatpak.log` e escreve no cabeçalho "modo: Flatpak"; manter o comportamento atual sem a opção (R15)
 - [X] T016 [US2] Acrescentar ao `README.md` a seção "Instalar como Flatpak (teste local)" com os comandos de [quickstart.md §0 e §3](quickstart.md#3-flatpak-local) (instalar runtime, construir, rodar, gerar bundle) e uma linha explicando por que o app pede acesso ao serviço de digitais do sistema
 - [ ] T017 [US2] Validar no leitor real com `tools/validar-fase2.sh --flatpak` (passos 1–9 e 11; o 10, Orca, segue adiado na T042 da Fase 2) — **requer o autor** — e registrar o resultado em Notes (FR-018, SC-003)
@@ -164,8 +164,8 @@ Software em pt_BR e en ([quickstart.md §3](quickstart.md#3-flatpak-local), item
 
 - [X] T036 [P] Atualizar `README.md`: status ("Fase 3, empacotamento"), seção "Instalar a partir do código" (`meson setup _inst --prefix=…` + `meson install`), referência a `FINGERPRINTS_OS_RELEASE` na seção de desenvolvimento
 - [X] T037 [P] Atualizar `CLAUDE.md` se algum comando ou caminho mudou durante a implementação
-- [ ] T038 Regenerar `po/fingerprints.pot` e conferir `po/pt_BR.po` 100% (`python3 -m pytest tests/i18n`); rodar `ruff check . && ruff format --check .`, `python3 -m pytest`, `meson setup _build --wipe && meson test -C _build` e os testes de UI no Broadway; corrigir o que falhar
-- [ ] T039 Rodar o [quickstart.md](quickstart.md) §1–§4 completo e registrar em Notes o que passou e o que ficou para o autor
+- [X] T038 Regenerar `po/fingerprints.pot` e conferir `po/pt_BR.po` 100% (`python3 -m pytest tests/i18n`); rodar `ruff check . && ruff format --check .`, `python3 -m pytest`, `meson setup _build --wipe && meson test -C _build` e os testes de UI no Broadway; corrigir o que falhar
+- [X] T039 Rodar o [quickstart.md](quickstart.md) §1–§4 completo e registrar em Notes o que passou e o que ficou para o autor
 - [ ] T040 Acertar a data da versão 0.1.0 no metainfo para o dia do fechamento da fase; commit final da fase em Conventional Commits destacando as permissões do Flatpak (`--share=ipc`, `--socket=wayland`, `--socket=fallback-x11`, `--system-talk-name=net.reactivated.Fprint`) na mensagem
 
 ---
@@ -272,3 +272,26 @@ US3 (comando por distribuição) → US4 (página da loja) → US5 (VMs) → Pol
   - T031: 18 textos do metainfo em pt_BR (136 mensagens); o metainfo gerado tem `xml:lang="pt-BR"`
     em resumo, descrição, legendas e notas de versão.
   - A data da versão 0.1.0 no metainfo é 2026-12-11; ajustar na T040 se a fase fechar em outro dia.
+- **US2 (2026-12-11)**
+  - T013: runtime e SDK GNOME 51 instalados na conta do usuário. O build passou de primeira (bundle
+    de 80 KB). `flatpak info --show-permissions` mostra `sockets=x11;wayland;fallback-x11;`: o
+    `flatpak build-finish` 1.16 grava `x11` sozinho junto com `fallback-x11`, para compatibilidade
+    com versões antigas (conferido com um build vazio). O manifesto declara só as quatro permissões;
+    as versões atuais do Flatpak só liberam o X11 quando não há Wayland.
+  - T014: app instalado rodado dentro do sandbox (Broadway, captura por script): leitor simulado
+    `enrolled` mostra as mãos; `no-service` mostra o comando do Debian lido de `/run/host/os-release`;
+    sem simulação, o `fprintd` real responde pelo D-Bus (leitor "Synaptics Sensors", indicador
+    direito cadastrado). Com `flatpak override --user --system-no-talk-name=net.reactivated.Fprint`,
+    aparece a página "serviço não instalado", sem travar; override desfeito com `--reset`.
+  - Traduções vão para a extensão `.Locale`, que o Flatpak instala só nos idiomas do sistema (aqui,
+    en). O `fingerprints.mo` de pt_BR está no repositório; numa sessão em pt_BR ele é instalado.
+    Para ver em pt_BR numa sessão em inglês: `flatpak config --user --set extra-languages pt_BR` e
+    `flatpak update`.
+  - A sessão do autor é X11: no Flatpak o app usa o `fallback-x11`.
+- **Polimento (2026-12-11)**
+  - T038: build limpo (`--wipe`), `.pot` regenerado, pt_BR 136/136, ruff, pytest (693), `meson test`
+    (3/3) e testes de UI (14) passaram.
+  - T039: §1 e §4 passaram; §2 feita num prefixo temporário (US1); §3.1, §3.3 e §3.5 feitas acima.
+    Ficam para o autor: busca no menu, dock e Alt+Tab (§2), `validar-fase2.sh --flatpak` com o
+    leitor real (§3.2, T017), GNOME Software com o bundle (§3.4, T032), instalação lado a lado
+    (§3.6) e as VMs (§5, T034/T035).

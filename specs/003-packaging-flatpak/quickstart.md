@@ -50,7 +50,7 @@ flatpak run $ID
    `fingerprints.flatpak` no GNOME Software, em pt_BR e en → descrição, licença, versão 0.1.0 e
    notas (SC-007). As capturas só carregam depois que o repositório for público (Fase 4).
 5. Sem a permissão do D-Bus:
-   `flatpak override --user --no-system-talk-name=net.reactivated.Fprint $ID && flatpak run $ID`
+   `flatpak override --user --system-no-talk-name=net.reactivated.Fprint $ID && flatpak run $ID`
    → página "serviço não instalado" (o sandbox esconde o serviço), sem travar; depois `flatpak override --user --reset $ID`.
 6. Lado a lado com a instalação da §2: o menu mostra um só atalho (o de `~/.local`); `flatpak run
    $ID` abre o Flatpak; os dois funcionam.

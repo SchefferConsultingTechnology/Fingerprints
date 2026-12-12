@@ -1,0 +1,80 @@
+Validação manual da Fase 2 — 2026-12-11 23:21 — modo: Flatpak (io.github.SchefferConsultingTechnology.Fingerprints)
+Leitor: Bus 003 Device 005: ID 06cb:00f0 Synaptics, Inc. 
+$ fingerprints-diag status
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+Permissões do pacote:
+  [Context]
+  shared=ipc;
+  sockets=x11;wayland;fallback-x11;
+  
+  [System Bus Policy]
+  net.reactivated.Fprint=talk
+
+=== Passo 1 — Abrir o app
+Esperado: Cabeçalho "Fingerprints" com o subtítulo "Synaptics Sensors".
+Duas mãos; indicador esquerdo e indicador direito com a digital na ponta e ✓.
+Os outros oito dedos lisos.
+Resultado: s | obs: 
+
+=== Passo 2 — Apagar um dedo
+Esperado: Aviso "Digital apagada." embaixo; o indicador esquerdo fica liso; o direito continua com ✓.
+Resultado: s | obs: 
+
+=== Passo 3 — Cadastro guiado
+Esperado: Página "Cadastrar Indicador esquerdo" com só a mão esquerda.
+"0 de 9" antes do primeiro toque; a cada toque o número sobe, os sulcos
+aparecem na ponta e ela pisca. Leituras ruins mostram aviso sem subir o número.
+No fim: "Pronto! Sua digital foi cadastrada." com Testar agora e Concluir.
+Resultado: ? | obs: (confirmado pelo autor depois: bateu com o esperado; a resposta saiu em branco)
+
+=== Passo 4 — Testar agora
+Esperado: Página "Testar Indicador esquerdo" → ✓ azul e "Digital reconhecida!".
+Clique em Concluir: volta às mãos com os dois indicadores com ✓.
+Resultado: s | obs: 
+
+=== Passo 5 — Testar com o dedo errado
+Esperado: Aviso "Digital não reconhecida. Tente de novo com o mesmo dedo." em amarelo,
+com Tentar de novo e Voltar. Clique em Voltar.
+Resultado: s | obs: 
+
+=== Passo 6 — Cadastrar de novo e cancelar
+Esperado: O aviso diz que a digital atual será apagada antes.
+Ao cancelar, volta às mãos; o indicador esquerdo fica LISO (a digital antiga foi apagada
+antes do novo cadastro — comportamento esperado).
+Resultado: s | obs: 
+
+=== Passo 7 — Lista alternativa
+Esperado: Lista "Mão esquerda" / "Mão direita" com os 10 dedos; o indicador direito "Cadastrado"
+com ✓ e menu (⋮); os outros com botão Cadastrar. Ctrl+L volta às mãos.
+Resultado: s | obs: 
+
+=== Passo 8 — Leitor em uso
+Esperado: Mensagem "O leitor está sendo usado por outro programa. Feche-o e tente de novo."
+com Tentar de novo. Feche o diálogo das Configurações e clique em Tentar de novo:
+o teste funciona.
+Resultado: s | obs: 
+
+=== Passo 9 — Fechar no meio de um cadastro
+Esperado: O app fecha por completo na hora (é o esperado: ele tem uma janela só).
+Logo abaixo, o status do leitor responde sem demora (leitor liberado),
+e o indicador esquerdo NÃO aparece (o cadastro interrompido não foi gravado).
+Resultado: s | obs: 
+$ fingerprints-diag status
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
+
+=== Passo 10 — Só teclado + Orca
+Esperado: Cada dedo é falado com nome e estado; o progresso ("3 de 9. Ótimo! …") é anunciado
+a cada toque; tudo funciona sem mouse; no fim só o indicador direito com ✓.
+Resultado: PULADO
+
+=== Passo 11 — Janela estreita e tema escuro
+Esperado: Janela estreita: mãos uma embaixo da outra. Tema escuro: desenho legível, ✓ na cor de destaque.
+Resultado: PULADO
+$ fingerprints-diag status
+Leitor: Synaptics Sensors (encostar, 9 toques)
+Dedos cadastrados:
+  - Indicador direito
